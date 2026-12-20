@@ -27,20 +27,28 @@
     .frac .den { padding: 2px 5px 0 5px; }
     .formula-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 6px 14px; border-radius: 10px; font-weight: bold; margin: 8px 0; font-size: 1rem; }
     .example-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
-    .sandbox { background: #eff6ff; border: 2px dashed #3b82f6; border-radius: 16px; padding: 18px; margin-top: 14px; text-align: center; }
-    .controls { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 16px; }
-    .control-group { background: #ffffff; padding: 12px 16px; border-radius: 12px; border: 1px solid #bfdbfe; }
-    input[type="range"] { width: 150px; accent-color: #2563eb; }
-    .bar-container { display: flex; max-width: 520px; height: 54px; margin: 14px auto; border: 3px solid #1e3a8a; border-radius: 10px; overflow: hidden; background: #ffffff; }
-    .bar-part { flex: 1; border-right: 2px solid #1e3a8a; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.95rem; }
-    .bar-part:last-child { border-right: none; }
-    .bar-part.filled { background: #60a5fa; color: #ffffff; }
-    .result-panel { margin-top: 14px; font-size: 1.08rem; background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid #bfdbfe; }
+
+    /* အဆင့်မြှင့်ထားသော တွက်စက် စတိုင် */
+    .calc-box { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .calc-box h3 { margin-top: 0; color: #1e40af; font-size: 1.15rem; border-bottom: 1px dashed #93c5fd; padding-bottom: 8px; }
+    .frac-input-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; }
+    .frac-editor { display: inline-flex; flex-direction: column; align-items: center; background: #ffffff; padding: 12px 16px; border-radius: 14px; border: 2px solid #3b82f6; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12); }
+    .frac-editor input { width: 110px; padding: 8px; font-size: 1.25rem; font-weight: bold; text-align: center; border: 2px solid #bfdbfe; border-radius: 8px; color: #1e3a8a; }
+    .frac-editor input:focus { outline: none; border-color: #2563eb; background: #f0f9ff; }
+    .frac-line { width: 100%; height: 3px; background: #1e3a8a; margin: 8px 0; border-radius: 2px; }
+    .calc-btn { background: #2563eb; color: #ffffff; border: none; padding: 12px 22px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); transition: 0.2s; }
+    .calc-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .step-result-panel { background: #ffffff; border-left: 5px solid #2563eb; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: left; font-size: 1.02rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .step-line { margin: 6px 0; padding: 6px 10px; background: #f8fafc; border-radius: 8px; }
+
+    /* စဉ်းစားရန် စာပုစ္ဆာများ */
     .problem-card { background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .problem-title { font-weight: bold; color: #b45309; font-size: 1.08rem; margin-bottom: 8px; }
     .step-box { display: none; background: #ffffff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
     .btn-action { background: #d97706; color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 8px; }
     .btn-action:hover { background: #b45309; }
+
+    /* လေ့ကျင့်ခန်း မေးခွန်းများ */
     .exam-group-title { background: #dbeafe; color: #1e3a8a; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #2563eb; }
     .quiz-item { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -51,6 +59,8 @@
     .feedback { margin-top: 8px; font-weight: bold; font-size: 0.95rem; }
     .score-banner { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 16px; border-radius: 14px; text-align: center; font-size: 1.15rem; font-weight: bold; margin-top: 20px; }
     .reset-btn { background: #ffffff; color: #059669; border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-left: 12px; }
+
+    /* Google Form ပေးပို့ရန် အကွက် */
     .submit-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 18px; text-align: left; }
     .submit-box h3 { margin-top: 0; color: #166534; }
     .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
@@ -65,13 +75,13 @@
 
 <header>
   <h1>📐 ပဉ္စမတန်း သင်္ချာ - အပိုင်းကိန်းများ (အပိုင်း ၁)</h1>
-  <p>အပိုင်းကိန်း အမျိုးအစားများ၊ အရှင်းဆုံးပုံစံ ဖွဲ့ခြင်း၊ အကြီး/အငယ် နှိုင်းယှဉ်ခြင်း နှင့် ရမှတ်ပေးပို့စနစ်</p>
+  <p>အပိုင်းကိန်း အမျိုးအစားများ၊ အရှင်းဆုံးပုံစံ ဖွဲ့ခြင်းနှင့် အကြီး/အငယ် နှိုင်းယှဉ်ခြင်း</p>
 </header>
 
 <div class="container">
   <div class="tabs">
     <button type="button" class="tab-btn active" onclick="showTab('learn', this)">၁။ ရုပ်ပုံနှင့် ရှင်းလင်းချက်</button>
-    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် ပုံဖော်စက်</button>
+    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် တွက်စက် (အဖြေစစ်ရန်)</button>
     <button type="button" class="tab-btn" onclick="showTab('problems', this)">၃။ တွေးခေါ်စဉ်းစားရန် ပုစ္ဆာ (၆ ပုဒ်)</button>
     <button type="button" class="tab-btn" onclick="showTab('quiz', this)">၄။ လေ့ကျင့်ခန်း (၁၅ ခု) နှင့် ရမှတ်ပို့ရန်</button>
   </div>
@@ -150,26 +160,44 @@
     </div>
   </div>
 
-  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် ပုံဖော်စက် -->
+  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် တွက်စက် (ကိန်းအကြီးများ ရိုက်ထည့်စစ်ဆေးနိုင်ရန်) -->
   <div id="interactive" class="section">
     <div class="card">
-      <h2>🎨 ကိုယ်တိုင်စမ်းသပ် အပိုင်းကိန်း ပုံဖော်စက်</h2>
-      <p>ပိုင်းဝေနှင့် ပိုင်းခြေကို ရွှေ့ကြည့်ပြီး အပိုင်းကိန်း တန်ဖိုးနှင့် အရှင်းဆုံးပုံစံကို လေ့လာပါ။</p>
+      <h2>🧮 ကိုယ်တိုင်စမ်းသပ် အပိုင်းကိန်း တွက်စက် (အဖြေတိုက်စစ်ရန်)</h2>
+      <p>စာအုပ်ထဲမှ ပုစ္ဆာများ တွက်ပြီးနောက် မိမိအဖြေ မှန်/မမှန် ပြန်တိုက်စစ်နိုင်ရန် <strong>မြန်မာဂဏန်း (၁၊ ၂၊ ၃)</strong> ဖြစ်စေ၊ <strong>အင်္ဂလိပ်ဂဏန်း (1, 2, 3)</strong> ဖြစ်စေ ကြိုက်နှစ်သက်ရာ ကိန်းအကြီးများ ရိုက်ထည့်စစ်ဆေးနိုင်ပါသည်။</p>
 
-      <div class="sandbox">
-        <div class="controls">
-          <div class="control-group">
-            <label><strong>ပိုင်းဝေ (ယူထားသောအပိုင်း):</strong> <span id="numVal">၄</span></label><br>
-            <input type="range" id="numRange" min="1" max="12" value="4" oninput="updateFraction()">
+      <!-- တွက်စက် (၁) အရှင်းဆုံးပုံစံနှင့် ကိန်းရော တွက်စက် -->
+      <div class="calc-box">
+        <h3>၁။ အရှင်းဆုံးပုံစံ (Simplest Form) နှင့် ကိန်းရော ပြောင်းလဲတွက်စက်</h3>
+        <div class="frac-input-row">
+          <div class="frac-editor">
+            <input type="text" id="simpNum" value="၃၆" placeholder="ပိုင်းဝေ" oninput="calcSimplify()">
+            <div class="frac-line"></div>
+            <input type="text" id="simpDen" value="၄၈" placeholder="ပိုင်းခြေ" oninput="calcSimplify()">
           </div>
-          <div class="control-group">
-            <label><strong>ပိုင်းခြေ (စုစုပေါင်းအပိုင်း):</strong> <span id="denVal">၈</span></label><br>
-            <input type="range" id="denRange" min="2" max="12" value="8" oninput="updateFraction()">
-          </div>
+          <button type="button" class="calc-btn" onclick="calcSimplify()">အဆင့်ဆင့် တွက်ပြပါ 🔍</button>
         </div>
+        <div id="simpResult" class="step-result-panel"></div>
+      </div>
 
-        <div id="fractionBar" class="bar-container"></div>
-        <div id="fracResult" class="result-panel"></div>
+      <!-- တွက်စက် (၂) အပိုင်းကိန်း (၂) ခု နှိုင်းယှဉ်တွက်စက် -->
+      <div class="calc-box">
+        <h3>၂။ အပိုင်းကိန်း (၂) ခု အကြီး/အငယ် နှိုင်းယှဉ်တွက်စက် (&lt; , &gt; , =)</h3>
+        <div class="frac-input-row">
+          <div class="frac-editor">
+            <input type="text" id="cmpNum1" value="၇" placeholder="ပိုင်းဝေ ၁" oninput="calcCompare()">
+            <div class="frac-line"></div>
+            <input type="text" id="cmpDen1" value="၁၂" placeholder="ပိုင်းခြေ ၁" oninput="calcCompare()">
+          </div>
+          <div style="font-size: 1.8rem; font-weight: bold; color: #1d4ed8;" id="cmpSymbolBox">?</div>
+          <div class="frac-editor">
+            <input type="text" id="cmpNum2" value="၅" placeholder="ပိုင်းဝေ ၂" oninput="calcCompare()">
+            <div class="frac-line"></div>
+            <input type="text" id="cmpDen2" value="၈" placeholder="ပိုင်းခြေ ၂" oninput="calcCompare()">
+          </div>
+          <button type="button" class="calc-btn" onclick="calcCompare()">နှိုင်းယှဉ်တွက်ပြပါ ⚖️</button>
+        </div>
+        <div id="cmpResult" class="step-result-panel"></div>
       </div>
     </div>
   </div>
@@ -220,8 +248,20 @@
     return String(n).split('').map(c => myDigits[parseInt(c)] !== undefined ? myDigits[parseInt(c)] : c).join('');
   }
 
+  // မြန်မာဂဏန်း သို့မဟုတ် အင်္ဂလိပ်ဂဏန်း ရိုက်ထည့်လျှင် ကိန်းဂဏန်းအဖြစ် ပြောင်းပေးသည့်စနစ်
+  function parseAnyInt(str) {
+    if (!str) return NaN;
+    const engStr = String(str).trim().replace(/[၀-၉]/g, d => myDigits.indexOf(d));
+    if (!/^\d+$/.test(engStr)) return NaN;
+    return parseInt(engStr, 10);
+  }
+
   function gcd(a, b) {
     return b === 0 ? a : gcd(b, a % b);
+  }
+
+  function lcm(a, b) {
+    return (a * b) / gcd(a, b);
   }
 
   function showTab(tabId, btn) {
@@ -232,39 +272,75 @@
     if (btn) btn.classList.add('active');
   }
 
-  function updateFraction() {
-    let num = parseInt(document.getElementById('numRange').value);
-    const den = parseInt(document.getElementById('denRange').value);
+  // တွက်စက် (၁) အရှင်းဆုံးပုံစံနှင့် ကိန်းရော တွက်ပြခြင်း
+  function calcSimplify() {
+    const num = parseAnyInt(document.getElementById('simpNum').value);
+    const den = parseAnyInt(document.getElementById('simpDen').value);
+    const panel = document.getElementById('simpResult');
 
-    if (num > den) {
-      num = den;
-      document.getElementById('numRange').value = num;
-    }
-    document.getElementById('numRange').max = den;
-
-    document.getElementById('numVal').innerText = toMyNum(num);
-    document.getElementById('denVal').innerText = toMyNum(den);
-
-    const bar = document.getElementById('fractionBar');
-    bar.innerHTML = '';
-
-    for (let i = 1; i <= den; i++) {
-      const part = document.createElement('div');
-      part.className = 'bar-part' + (i <= num ? ' filled' : '');
-      part.innerText = `${toMyNum(i)}/${toMyNum(den)}`;
-      bar.appendChild(part);
+    if (isNaN(num) || isNaN(den) || den === 0) {
+      panel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ ပိုင်းဝေနှင့် ပိုင်းခြေ (သုည မဟုတ်သော ကိန်း) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</span>`;
+      return;
     }
 
+    let typeLabel = num < den ? "အပိုင်းကိန်းစစ် (Proper Fraction)" : "အပိုင်းကိန်းမှား (Improper Fraction)";
     const divisor = gcd(num, den);
-    const simpNum = num / divisor;
-    const simpDen = den / divisor;
-    const simpText = (divisor > 1)
-      ? `${toMyNum(simpNum)} / ${toMyNum(simpDen)} (ပိုင်းဝေနှင့် ပိုင်းခြေကို ${toMyNum(divisor)} ဖြင့် စားထားသည်)`
-      : `အရှင်းဆုံးပုံစံ ဖြစ်ပြီးသား ဖြစ်ပါသည်`;
+    const sNum = num / divisor;
+    const sDen = den / divisor;
 
-    document.getElementById('fracResult').innerHTML = `
-      <strong>အပိုင်းကိန်း တန်ဖိုး:</strong> <span style="color:#1d4ed8; font-size:1.25rem; font-weight:bold;">${toMyNum(num)} / ${toMyNum(den)}</span><br>
-      <strong>အရှင်းဆုံးပုံစံ (Simplest Form):</strong> ${simpText}
+    let html = `<div class="step-line"><strong>၁။ အမျိုးအစား-</strong> ${typeLabel}</div>`;
+
+    if (divisor > 1) {
+      html += `<div class="step-line"><strong>၂။ အရှင်းဆုံးပုံစံ ချေခြင်း-</strong> ပိုင်းဝေ ${toMyNum(num)} နှင့် ပိုင်းခြေ ${toMyNum(den)} ကို မဟာဘုံဆခွဲကိန်း <strong>${toMyNum(divisor)}</strong> ဖြင့် စားပါ။<br>
+      (${toMyNum(num)} ÷ ${toMyNum(divisor)}) / (${toMyNum(den)} ÷ ${toMyNum(divisor)}) = <strong style="color:#1d4ed8; font-size:1.2rem;">${toMyNum(sNum)} / ${toMyNum(sDen)}</strong></div>`;
+    } else {
+      html += `<div class="step-line"><strong>၂။ အရှင်းဆုံးပုံစံ-</strong> ဘုံဆခွဲကိန်း ၁ သာ ရှိသောကြောင့် <strong style="color:#1d4ed8; font-size:1.2rem;">${toMyNum(num)} / ${toMyNum(den)}</strong> သည် အရှင်းဆုံးပုံစံ ဖြစ်ပြီးသား ဖြစ်ပါသည်။</div>`;
+    }
+
+    if (sNum >= sDen) {
+      const whole = Math.floor(sNum / sDen);
+      const rem = sNum % sDen;
+      const mixedStr = rem === 0 ? `${toMyNum(whole)} (ကိန်းပြည့်)` : `${toMyNum(whole)} ${toMyNum(rem)}/${toMyNum(sDen)}`;
+      html += `<div class="step-line"><strong>၃။ ကိန်းရော (Mixed Number) ပြောင်းခြင်း-</strong> ${toMyNum(sNum)} ကို ${toMyNum(sDen)} ဖြင့် စားလျှင် စားလဒ် ${toMyNum(whole)} ၊ အကြွင်း ${toMyNum(rem)} ဖြစ်သဖြင့် = <strong style="color:#15803d; font-size:1.2rem;">${mixedStr}</strong></div>`;
+    }
+
+    panel.innerHTML = html;
+  }
+
+  // တွက်စက် (၂) အပိုင်းကိန်း (၂) ခု နှိုင်းယှဉ်တွက်ပြခြင်း
+  function calcCompare() {
+    const n1 = parseAnyInt(document.getElementById('cmpNum1').value);
+    const d1 = parseAnyInt(document.getElementById('cmpDen1').value);
+    const n2 = parseAnyInt(document.getElementById('cmpNum2').value);
+    const d2 = parseAnyInt(document.getElementById('cmpDen2').value);
+    const panel = document.getElementById('cmpResult');
+    const symBox = document.getElementById('cmpSymbolBox');
+
+    if (isNaN(n1) || isNaN(d1) || isNaN(n2) || isNaN(d2) || d1 === 0 || d2 === 0) {
+      symBox.innerText = "?";
+      panel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ အပိုင်းကိန်း (၂) ခုလုံး၏ ပိုင်းဝေနှင့် ပိုင်းခြေ (သုည မဟုတ်သော ကိန်း) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</span>`;
+      return;
+    }
+
+    const commonDen = lcm(d1, d2);
+    const mul1 = commonDen / d1;
+    const mul2 = commonDen / d2;
+    const newN1 = n1 * mul1;
+    const newN2 = n2 * mul2;
+
+    let sym = "=";
+    let desc = "တန်ဖိုးချင်း တူညီပါသည်။";
+    if (newN1 > newN2) { sym = ">"; desc = `${toMyNum(n1)}/${toMyNum(d1)} သည် ${toMyNum(n2)}/${toMyNum(d2)} ထက် ပိုကြီးပါသည်။`; }
+    else if (newN1 < newN2) { sym = "<"; desc = `${toMyNum(n1)}/${toMyNum(d1)} သည် ${toMyNum(n2)}/${toMyNum(d2)} ထက် ပိုငယ်ပါသည်။`; }
+
+    symBox.innerText = sym;
+
+    panel.innerHTML = `
+      <div class="step-line"><strong>၁။ ဘုံပိုင်းခြေ (LCM) ရှာခြင်း-</strong> ပိုင်းခြေ ${toMyNum(d1)} နှင့် ${toMyNum(d2)} တို့၏ အငယ်ဆုံးဘုံဆတိုးကိန်းမှာ <strong>${toMyNum(commonDen)}</strong> ဖြစ်သည်။</div>
+      <div class="step-line"><strong>၂။ ပိုင်းခြေတူအောင် ပြောင်းလဲခြင်း-</strong><br>
+      • ပထမကိန်း: ${toMyNum(n1)}/${toMyNum(d1)} = (${toMyNum(n1)} × ${toMyNum(mul1)}) / (${toMyNum(d1)} × ${toMyNum(mul1)}) = <strong>${toMyNum(newN1)}/${toMyNum(commonDen)}</strong><br>
+      • ဒုတိယကိန်း: ${toMyNum(n2)}/${toMyNum(d2)} = (${toMyNum(n2)} × ${toMyNum(mul2)}) / (${toMyNum(d2)} × ${toMyNum(mul2)}) = <strong>${toMyNum(newN2)}/${toMyNum(commonDen)}</strong></div>
+      <div class="step-line"><strong>၃။ နှိုင်းယှဉ်ချက် အဖြေ-</strong> <strong style="color:#15803d; font-size:1.2rem;">${toMyNum(n1)}/${toMyNum(d1)} ${sym} ${toMyNum(n2)}/${toMyNum(d2)}</strong> (${desc})</div>
     `;
   }
 
@@ -436,7 +512,7 @@
     }
 
     sendBtn.disabled = true;
-    statusEl.style.color = "#1d4ed8";
+    statusEl.style.color = "#15803d";
     statusEl.innerText = "⏳ ဆရာ/ဆရာမ၏ Google Sheet ထဲသို့ ပေးပို့နေပါသည်...";
 
     const formData = new FormData();
@@ -460,7 +536,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    updateFraction();
+    calcSimplify();
+    calcCompare();
     renderProblems();
     initQuiz();
   });

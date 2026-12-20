@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ပဉ္စမတန်း သင်္ချာ - ဒသမကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း (အပိုင်း ၂)</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Pyidaungsu", "Noto Sans Myanmar", "Myanmar Text", sans-serif; }
+    body { margin: 0; padding: 0; background-color: #f0fdf4; color: #1e293b; line-height: 1.8; }
+    header { background: linear-gradient(135deg, #16a34a, #0d9488); color: #ffffff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); }
+    header h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    header p { margin: 0; font-size: 0.98rem; opacity: 0.95; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px 40px 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+    .tab-btn { background: #ffffff; border: 2px solid #bbf7d0; color: #15803d; padding: 12px 18px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn:hover { background: #dcfce7; }
+    .tab-btn.active { background: #16a34a; color: #ffffff; border-color: #16a34a; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: #ffffff; border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #dcfce7; }
+    .card h2 { margin-top: 0; color: #166534; font-size: 1.3rem; border-bottom: 2px solid #dcfce7; padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .shape-box { background: #f8fafc; border: 2px solid #bbf7d0; border-radius: 14px; padding: 16px; text-align: center; }
+    .shape-box h3 { margin: 8px 0; color: #15803d; font-size: 1.12rem; }
+    .example-box { background: #ecfdf5; border-left: 4px solid #16a34a; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
+    .align-table { margin: 12px auto; border-collapse: collapse; font-size: 1.2rem; font-weight: bold; background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .align-table td { width: 36px; height: 38px; text-align: center; border: 1px solid #cbd5e1; }
+    .align-table tr.ans-row td { border-top: 3px solid #166534; background: #dcfce7; color: #14532d; }
+    .dot-col { background: #fef08a !important; color: #b45309; font-weight: 900; }
+
+    /* အဆင့်မြှင့်ထားသော တွက်စက် */
+    .calc-box { background: #dcfce7; border: 2px solid #86efac; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .calc-box h3 { margin-top: 0; color: #166534; font-size: 1.15rem; border-bottom: 1px dashed #86efac; padding-bottom: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; margin: 16px 0; }
+    .num-input { width: 170px; padding: 12px; font-size: 1.25rem; text-align: center; border: 2px solid #16a34a; border-radius: 12px; font-weight: bold; color: #14532d; background: #ffffff; }
+    .num-input:focus { outline: none; background: #f0fdf4; }
+    .op-select { padding: 12px 16px; font-size: 1.2rem; font-weight: bold; border: 2px solid #16a34a; border-radius: 12px; background: #ffffff; color: #166534; cursor: pointer; }
+    .calc-btn { background: #16a34a; color: #ffffff; border: none; padding: 12px 22px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25); transition: 0.2s; }
+    .calc-btn:hover { background: #15803d; transform: translateY(-1px); }
+    .step-result-panel { background: #ffffff; border-left: 5px solid #16a34a; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: left; font-size: 1.02rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .step-line { margin: 6px 0; padding: 8px 12px; background: #f8fafc; border-radius: 8px; }
+
+    /* စဉ်းစားရန် စာပုစ္ဆာများ */
+    .problem-card { background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .problem-title { font-weight: bold; color: #b45309; font-size: 1.08rem; margin-bottom: 8px; }
+    .step-box { display: none; background: #ffffff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+    .btn-action { background: #d97706; color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 8px; }
+    .btn-action:hover { background: #b45309; }
+
+    /* လေ့ကျင့်ခန်း မေးခွန်းများ */
+    .exam-group-title { background: #dcfce7; color: #166534; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #16a34a; }
+    .quiz-item { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+    .opt-btn { background: #ffffff; border: 2px solid #cbd5e1; padding: 10px 14px; border-radius: 10px; font-size: 1rem; cursor: pointer; text-align: left; transition: 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: #16a34a; background: #f0fdf4; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .feedback { margin-top: 8px; font-weight: bold; font-size: 0.95rem; }
+    .score-banner { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 16px; border-radius: 14px; text-align: center; font-size: 1.15rem; font-weight: bold; margin-top: 20px; }
+    .reset-btn { background: #ffffff; color: #059669; border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-left: 12px; }
+
+    /* Google Form ပေးပို့ရန် အကွက် */
+    .submit-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 18px; text-align: left; }
+    .submit-box h3 { margin-top: 0; color: #166534; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .form-input { flex: 1; min-width: 200px; padding: 10px 14px; border: 2px solid #bbf7d0; border-radius: 10px; font-size: 1rem; }
+    .btn-send { background: #16a34a; color: #ffffff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .btn-send:hover { background: #15803d; }
+    .btn-send:disabled { background: #9ca3af; cursor: not-allowed; }
+    .status-msg { margin-top: 10px; font-weight: bold; color: #15803d; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>➕➖ ပဉ္စမတန်း သင်္ချာ - ဒသမကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း (အပိုင်း ၂)</h1>
+  <p>ဒသမအမှတ် တည့်၍ ပေါင်း/နှုတ်နည်း၊ ကိန်းပြည့်မှ ဒသမကိန်း နှုတ်နည်း နှင့် နေ့စဉ်သုံး စာပုစ္ဆာများ</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="showTab('learn', this)">၁။ ရုပ်ပုံနှင့် ရှင်းလင်းချက်</button>
+    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် တွက်စက် (အဖြေစစ်ရန်)</button>
+    <button type="button" class="tab-btn" onclick="showTab('problems', this)">၃။ တွေးခေါ်စဉ်းစားရန် ပုစ္ဆာ (၆ ပုဒ်)</button>
+    <button type="button" class="tab-btn" onclick="showTab('quiz', this)">၄။ လေ့ကျင့်ခန်း (၁၅ ခု) နှင့် ရမှတ်ပို့ရန်</button>
+  </div>
+
+  <!-- အခန်း (၁) ရုပ်ပုံနှင့် ရှင်းလင်းချက် -->
+  <div id="learn" class="section active">
+    <div class="card">
+      <h2>📘 ဒသမကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း သင်ခန်းစာ</h2>
+      <p>ဒသမကိန်းများကို ပေါင်းခြင်း သို့မဟုတ် နှုတ်ခြင်း ပြုလုပ်သည့်အခါ အရေးကြီးဆုံး စည်းမျဉ်းမှာ <strong>ဒသမအမှတ် ( . ) များကို တစ်တန်းတည်း တည့်အောင် ချရေးရန်</strong> ဖြစ်ပါသည်။</p>
+
+      <div class="grid-2">
+        <div class="shape-box">
+          <h3>(က) ဒသမနေရာတူ ပေါင်းခြင်း (ဥပမာ - ၃.၂၅ + ၁.၄၂)</h3>
+          <table class="align-table">
+            <tr><td></td><td>၃</td><td class="dot-col">.</td><td>၂</td><td>၅</td></tr>
+            <tr><td>+</td><td>၁</td><td class="dot-col">.</td><td>၄</td><td>၂</td></tr>
+            <tr class="ans-row"><td></td><td>၄</td><td class="dot-col">.</td><td>၆</td><td>၇</td></tr>
+          </table>
+          <div class="example-box">
+            ညာဘက်အစွန်ဆုံး ရာစုကိန်း (၅+၂=၇) မှ စတင်၍ ဘယ်ဘက်သို့ အစဉ်လိုက် ပေါင်းသွားပါ။
+          </div>
+        </div>
+
+        <div class="shape-box">
+          <h3>(ခ) ဒသမနေရာ မတူလျှင် သုည (၀) ဖြည့်၍ တွက်ခြင်း</h3>
+          <p>ဥပမာ - <strong>၄.၅ + ၂.၃၆</strong> တွင် ၄.၅ ကို <strong>၄.၅၀</strong> ဟု သုညဖြည့်၍ တွက်ပါ။</p>
+          <table class="align-table">
+            <tr><td></td><td>၄</td><td class="dot-col">.</td><td>၅</td><td><strong>၀</strong></td></tr>
+            <tr><td>+</td><td>၂</td><td class="dot-col">.</td><td>၃</td><td>၆</td></tr>
+            <tr class="ans-row"><td></td><td>၆</td><td class="dot-col">.</td><td>၈</td><td>၆</td></tr>
+          </table>
+          <div class="example-box">
+            <strong>မှတ်ရန်-</strong> ညာဘက်အစွန်တွင် ၀ ဖြည့်လိုက်ခြင်းဖြင့် နေရာလွဲမှား ပေါင်းမိခြင်းမှ ကင်းဝေးစေပါသည်။
+          </div>
+        </div>
+
+        <div class="shape-box">
+          <h3>(ဂ) ဒသမကိန်း နှုတ်ခြင်း (အချေးယူ၍ နှုတ်နည်း)</h3>
+          <p>ဥပမာ - <strong>၆.၂ − ၂.၇၅</strong> တွင် ၆.၂ ကို <strong>၆.၂၀</strong> ဟု ပြောင်း၍ နှုတ်ပါ။</p>
+          <table class="align-table">
+            <tr><td></td><td>၆</td><td class="dot-col">.</td><td>၂</td><td><strong>၀</strong></td></tr>
+            <tr><td>−</td><td>၂</td><td class="dot-col">.</td><td>၇</td><td>၅</td></tr>
+            <tr class="ans-row"><td></td><td>၃</td><td class="dot-col">.</td><td>၄</td><td>၅</td></tr>
+          </table>
+          <div class="example-box">
+            ၀ ထဲမှ ၅ နှုတ်မရသဖြင့် ဘေးမှ ၁၀ ချေးယူ၍ ၁၀ − ၅ = ၅ ၊ ကျန် ၁၁ − ၇ = ၄ ၊ ၅ − ၂ = ၃ ရပါသည်။
+          </div>
+        </div>
+
+        <div class="shape-box">
+          <h3>(ဃ) ကိန်းပြည့်မှ ဒသမကိန်း နှုတ်ခြင်း</h3>
+          <p>ဥပမာ - <strong>၅ − ၁.၆၅</strong> တွင် ကိန်းပြည့် ၅ ကို <strong>၅.၀၀</strong> ဟု ဒသမအမှတ်နှင့် သုညများ ထည့်ရေးပါ။</p>
+          <table class="align-table">
+            <tr><td></td><td>၅</td><td class="dot-col">.</td><td><strong>၀</strong></td><td><strong>၀</strong></td></tr>
+            <tr><td>−</td><td>၁</td><td class="dot-col">.</td><td>၆</td><td>၅</td></tr>
+            <tr class="ans-row"><td></td><td>၃</td><td class="dot-col">.</td><td>၃</td><td>၅</td></tr>
+          </table>
+          <div class="example-box">
+            <strong>အရေးကြီးချက်-</strong> ကိန်းပြည့်တိုင်း၏ ညာဘက်တွင် ဒသမအမှတ် ရှိသည်ဟု မှတ်ယူပြီး သုညဖြည့် နှုတ်ရပါမည်။
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် တွက်စက် -->
+  <div id="interactive" class="section">
+    <div class="card">
+      <h2>🧮 ကိုယ်တိုင်စမ်းသပ် ဒသမတည့် အပေါင်း/အနှုတ် တွက်စက်</h2>
+      <p>စာအုပ်ထဲမှ ပုစ္ဆာများ တွက်ပြီးနောက် အဖြေမှန်/မမှန် စစ်ဆေးနိုင်ရန် <strong>မြန်မာဂဏန်း (၁၊ ၂၊ ၃)</strong> ဖြစ်စေ၊ <strong>အင်္ဂလိပ်ဂဏန်း (1, 2, 3)</strong> ဖြစ်စေ မည်သည့် ကိန်းအကြီးမဆို ရိုက်ထည့်စစ်ဆေးနိုင်ပါသည်။</p>
+
+      <div class="calc-box">
+        <h3>ဒသမအမှတ် တစ်တန်းတည်း ချစီ၍ အဆင့်ဆင့် ပေါင်း/နှုတ် တွက်ပြပေးသည့် စက်</h3>
+        <div class="controls">
+          <input type="text" id="decA" class="num-input" value="၁၂၅.၅" placeholder="ပထမကိန်း" oninput="calcAlign()">
+          <select id="decOp" class="op-select" onchange="calcAlign()">
+            <option value="+">+ (အပေါင်း)</option>
+            <option value="-">− (အနှုတ်)</option>
+          </select>
+          <input type="text" id="decB" class="num-input" value="၄၈.၇၅" placeholder="ဒုတိယကိန်း" oninput="calcAlign()">
+          <button type="button" class="calc-btn" onclick="calcAlign()">အဆင့်ဆင့် တွက်ပြပါ 🔍</button>
+        </div>
+
+        <div id="alignDisplay" style="overflow-x:auto;"></div>
+        <div id="alignResult" class="step-result-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- အခန်း (၃) တွေးခေါ်စဉ်းစားရန် စာပုစ္ဆာ (၆ ပုဒ်) -->
+  <div id="problems" class="section">
+    <div class="card">
+      <h2>🧠 တွေးခေါ်စဉ်းစားရန် စာပုစ္ဆာများ (၆ ပုဒ်)</h2>
+      <p>ပုစ္ဆာတစ်ပုဒ်ချင်းစီကို အရင်စဉ်းစားတွက်ချက်ကြည့်ပါ။ ပြီးမှ <strong>"အဆင့်ဆင့် တွက်နည်းကြည့်ရန်"</strong> ခလုတ်ကို နှိပ်စစ်ပါ။</p>
+      <div id="problemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- အခန်း (၄) လေ့ကျင့်ခန်း (၁၅ ခု) နှင့် Google Sheet ရမှတ်ပေးပို့စနစ် -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <h2>🎯 မြန်မာသင်ရိုးပုံစံ လေ့ကျင့်ခန်း (စုစုပေါင်း ၁၅ ခု)</h2>
+      <p>အပိုင်း (၄) ပိုင်းလုံးကို ဖြေဆိုပြီး အောက်ဆုံးရှိ အကွက်တွင် အမည်ဖြည့်၍ <strong>"ဆရာ့ထံ ရမှတ်ပေးပို့မည်"</strong> ခလုတ်ကို နှိပ်ပါ။</p>
+      <div id="quizContainer"></div>
+      <div class="score-banner">
+        စုစုပေါင်း ရမှတ်: <span id="scoreText">၀</span> / ၁၅
+        <button type="button" class="reset-btn" onclick="initQuiz()">ပြန်လည်ဖြေဆိုမည်</button>
+      </div>
+
+      <div class="submit-box">
+        <h3>📤 ဆရာ/ဆရာမ၏ Google Sheet သို့ ရမှတ်ပေးပို့ရန်</h3>
+        <p style="margin-top:0; font-size:0.95rem;">မေးခွန်းများ ဖြေဆိုပြီးပါက သင်၏ အမည်နှင့် ခုံအမှတ်ကို ဖြည့်သွင်းပြီး ပေးပို့ပါ။</p>
+        <div class="form-row">
+          <input type="text" id="studentName" class="form-input" placeholder="ကျောင်းသား/သူ အမည် (ဥပမာ - မောင်မောင်)">
+          <input type="text" id="studentRoll" class="form-input" placeholder="ခုံအမှတ် (ဥပမာ - ၅-က / ၁၂)">
+        </div>
+        <button type="button" id="sendBtn" class="btn-send" onclick="submitToGoogleForm()">ဆရာ့ထံ ရမှတ်ပေးပို့မည် 🚀</button>
+        <div id="submitStatus" class="status-msg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdfGoPU3GhqtqXq_vf3iPnR5vrMPdYCuo9cvdEPSNHlUw2V-w/formResponse";
+  const ENTRY_STUDENT_NAME = "entry.1845396566";
+  const ENTRY_STUDENT_ROLL = "entry.81087172";
+  const ENTRY_LESSON_TITLE = "entry.1015953563";
+  const ENTRY_SCORE        = "entry.1393066737";
+
+  const myDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+  function toMyNum(n) {
+    return String(n).split('').map(c => myDigits[parseInt(c)] !== undefined ? myDigits[parseInt(c)] : c).join('');
+  }
+
+  function parseAnyDecimal(str) {
+    const trimmed = String(str || '').trim().replace(/[၀-၉]/g, d => myDigits.indexOf(d));
+    if (!/^\d+(\.\d+)?$/.test(trimmed)) return null;
+    return { str: trimmed, val: parseFloat(trimmed) };
+  }
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // မည်သည့် ဒသမနေရာအရေအတွက်မဆို တိကျစွာ ဒသမတည့် တွက်ပေးသည့်စနစ်
+  function calcAlign() {
+    const pA = parseAnyDecimal(document.getElementById('decA').value);
+    const pB = parseAnyDecimal(document.getElementById('decB').value);
+    const op = document.getElementById('decOp').value;
+    const disp = document.getElementById('alignDisplay');
+    const resPanel = document.getElementById('alignResult');
+
+    if (!pA || !pB) {
+      disp.innerHTML = '';
+      resPanel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ ကိန်းဂဏန်း (၂) ခုလုံးကို မှန်ကန်စွာ ရိုက်ထည့်ပါ (ဥပမာ - ၁၂၅.၅ သို့မဟုတ် 48.75)။</span>`;
+      return;
+    }
+
+    const partsA = pA.str.split('.');
+    const partsB = pB.str.split('.');
+    const decLen = Math.max((partsA[1] || '').length, (partsB[1] || '').length, 1);
+
+    const scale = Math.pow(10, decLen);
+    const intA = Math.round(pA.val * scale);
+    const intB = Math.round(pB.val * scale);
+
+    if (op === '-' && intA < intB) {
+      disp.innerHTML = '';
+      resPanel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ ပထမကိန်း (${toMyNum(pA.str)}) သည် ဒုတိယကိန်း (${toMyNum(pB.str)}) ထက် ကြီးရပါမည်။</span>`;
+      return;
+    }
+
+    const intR = (op === '+') ? (intA + intB) : (intA - intB);
+    const fixedA = (intA / scale).toFixed(decLen);
+    const fixedB = (intB / scale).toFixed(decLen);
+    const fixedR = (intR / scale).toFixed(decLen);
+
+    const sA = fixedA.split('.');
+    const sB = fixedB.split('.');
+    const sR = fixedR.split('.');
+
+    const intLen = Math.max(sA[0].length, sB[0].length, sR[0].length);
+    const padIntA = sA[0].padStart(intLen, ' ');
+    const padIntB = sB[0].padStart(intLen, ' ');
+    const padIntR = sR[0].padStart(intLen, ' ');
+
+    function buildCells(intStr, decStr, prefix) {
+      let html = `<td>${prefix}</td>`;
+      for (let ch of intStr) html += `<td>${ch === ' ' ? '' : toMyNum(ch)}</td>`;
+      html += `<td class="dot-col">.</td>`;
+      for (let ch of decStr) html += `<td>${toMyNum(ch)}</td>`;
+      return html;
+    }
+
+    disp.innerHTML = `
+      <table class="align-table">
+        <tr>${buildCells(padIntA, sA[1], '')}</tr>
+        <tr>${buildCells(padIntB, sB[1], op === '+' ? '+' : '−')}</tr>
+        <tr class="ans-row">${buildCells(padIntR, sR[1], '')}</tr>
+      </table>
+    `;
+
+    const cleanAns = Number((intR / scale).toFixed(decLen)).toString();
+    resPanel.innerHTML = `
+      <div class="step-line"><strong>၁။ ဒသမနေရာ တူညီအောင် သုညဖြည့်၍ ချစီခြင်း-</strong> ${toMyNum(fixedA)} ${op === '+' ? '+' : '−'} ${toMyNum(fixedB)}</div>
+      <div class="step-line"><strong>၂။ တွက်ချက်မှု အဖြေ:</strong> <strong style="color:#15803d; font-size:1.3rem;">${toMyNum(cleanAns)}</strong> ${fixedR !== cleanAns ? `(သို့မဟုတ် ${toMyNum(fixedR)})` : ''}</div>
+    `;
+  }
+
+  const problemsData = [
+    {
+      title: "ပုစ္ဆာ (၁) - စာအုပ်နှင့် ခဲတံ ဝယ်ယူခြင်း (ဒသမအပေါင်း)",
+      question: "မောင်မောင်သည် ဗလာစာအုပ်တစ်အုပ်ကို ၁၂၅၀.၅၀ ကျပ် နှင့် ခဲတံတစ်ချောင်းကို ၃၅၀.၇၅ ကျပ် ဖြင့် ဝယ်ယူသည်။ စုစုပေါင်း ကျသင့်ငွေ မည်မျှ ရှိသနည်း။",
+      steps: "ဒသမအမှတ်တည့်၍ ပေါင်းပါ။<br>၁၂၅၀.၅၀ + ၃၅၀.၇၅ = <strong>၁၆၀၁.၂၅ ကျပ်</strong> ကျသင့်ပါသည်။"
+    },
+    {
+      title: "ပုစ္ဆာ (၂) - ကြိုးအရှည် ဖြတ်ယူခြင်း (ဒသမအနှုတ်)",
+      question: "အရှည် ၈.၅ မီတာ ရှိသော ကြိုးတစ်ချောင်းမှ ၃.၇၅ မီတာကို ဖြတ်ယူလိုက်သည်။ ကျန်ရှိသော ကြိုးအရှည် မည်မျှနည်း။",
+      steps: "၈.၅ ကို ၈.၅၀ ဟု သုညဖြည့်၍ နှုတ်ပါ။<br>၈.၅၀ − ၃.၇၅ = <strong>၄.၇၅ မီတာ</strong> ကျန်ရှိပါသည်။"
+    },
+    {
+      title: "ပုစ္ဆာ (၃) - ကိန်းပြည့်မှ ဒသမကိန်း နှုတ်ခြင်း",
+      question: "ဆီပုံးတစ်ပုံးထဲတွင် ဆီ ၁၀ လီတာ အပြည့်ရှိရာမှ ၄.၃၅ လီတာကို ထုတ်သုံးလိုက်သည်။ ပုံးထဲတွင် ဆီ မည်မျှ ကျန်သနည်း။",
+      steps: "၁၀ ကို ၁၀.၀၀ ဟု ရေး၍ နှုတ်ပါ။<br>၁၀.၀၀ − ၄.၃၅ = <strong>၅.၆၅ လီတာ</strong> ကျန်ပါသည်။"
+    },
+    {
+      title: "ပုစ္ဆာ (၄) - အလေးချိန် စုစုပေါင်း ရှာခြင်း",
+      question: "မေမေသည် ဈေးမှ အာလူး ၁.၇၅ ကီလိုဂရမ်၊ ကြက်သွန်နီ ၂.၅ ကီလိုဂရမ် နှင့် ခရမ်းချဉ်သီး ၀.၈၅ ကီလိုဂရမ် ဝယ်လာသည်။ စုစုပေါင်း အလေးချိန် မည်မျှ ရှိသနည်း။",
+      steps: "ဒသမနေရာညှိ၍ ပေါင်းပါ: ၁.၇၅ + ၂.၅၀ + ၀.၈၅<br>စုစုပေါင်း = <strong>၅.၁၀ (သို့) ၅.၁ ကီလိုဂရမ်</strong> ရှိပါသည်။"
+    },
+    {
+      title: "ပုစ္ဆာ (၅) - ခရီးအကွာအဝေး နှိုင်းယှဉ်ခြင်း",
+      question: "အိမ်မှ ကျောင်းသို့ ၂.၄ ကီလိုမီတာ ဝေးသည်။ သီဟသည် ၁.၆၈ ကီလိုမီတာ လမ်းလျှောက်ပြီး ဖြစ်ပါက ကျောင်းသို့ ရောက်ရန် မည်မျှ ထပ်လျှောက်ရဦးမည်နည်း။",
+      steps: "ထပ်လျှောက်ရမည့် ခရီး = ၂.၄၀ − ၁.၆၈ = <strong>၀.၇၂ ကီလိုမီတာ</strong> ဖြစ်ပါသည်။"
+    },
+    {
+      title: "ပုစ္ဆာ (၆) - ပျောက်နေသော ဒသမကိန်းကို ရှာဖွေခြင်း",
+      question: "၆.၄၅ နှင့် မည်သည့်ကိန်းကို ပေါင်းလျှင် ၁၀ ရမည်နည်း။",
+      steps: "ပျောက်နေသော ကိန်း = ၁၀.၀၀ − ၆.၄၅ = <strong>၃.၅၅</strong> ဖြစ်ပါသည်။"
+    }
+  ];
+
+  function renderProblems() {
+    const container = document.getElementById('problemsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    problemsData.forEach((p, idx) => {
+      const div = document.createElement('div');
+      div.className = 'problem-card';
+      div.innerHTML = `
+        <div class="problem-title">${p.title}</div>
+        <p>${p.question}</p>
+        <button type="button" class="btn-action" onclick="toggleStep('pstep_${idx}')">အဆင့်ဆင့် တွက်နည်းကြည့်ရန်</button>
+        <div id="pstep_${idx}" class="step-box"><p>${p.steps}</p></div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleStep(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  const quizGroups = [
+    {
+      groupTitle: "၁။ မှားလျှင် (မှား)၊ မှန်လျှင် (မှန်) ရွေးချယ်ပါ။ (၃ ခု)",
+      questions: [
+        { q: "(က) ဒသမကိန်းများ ပေါင်း/နှုတ်သည့်အခါ ဒသမအမှတ်များကို တစ်တန်းတည်း တည့်အောင် ချရေးရမည်။", options: ["မှန်", "မှား"], answer: 0, explain: "ဒသမအမှတ် တစ်တန်းတည်း ချရေးမှသာ ဆယ်စုကိန်း၊ ရာစုကိန်း နေရာမှန် ပေါင်း/နှုတ်နိုင်ပါမည်။" },
+        { q: "(ခ) ၂.၅ + ၁.၂၃ ၏ အဖြေသည် ၃.၂၈ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 1, explain: "၂.၅၀ + ၁.၂၃ = ၃.၇၃ သာ ဖြစ်ပါသည်။" },
+        { q: "(ဂ) ၅ − ၀.၄ ၏ အဖြေသည် ၄.၆ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၅.၀ − ၀.၄ = ၄.၆ ဖြစ်သောကြောင့် မှန်ပါသည်။" }
+      ]
+    },
+    {
+      groupTitle: "၂။ ကွက်လပ်ဖြည့်ရန် အဖြေမှန်ကို ရွေးချယ်ပါ။ (၄ ခု)",
+      questions: [
+        { q: "(က) ၃.၄ + ၂.၅ = [ _____ ]", options: ["၅.၉", "၆.၉", "၅.၀၉", "၀.၅၉"], answer: 0, explain: "၃.၄ + ၂.၅ = ၅.၉ ဖြစ်ပါသည်။" },
+        { q: "(ခ) ၇.၈ − ၃.၂ = [ _____ ]", options: ["၄.၆", "၄.၄", "၁၁.၀", "၃.၆"], answer: 0, explain: "၇.၈ − ၃.၂ = ၄.၆ ဖြစ်ပါသည်။" },
+        { q: "(ဂ) ၀.၇၅ + [ _____ ] = ၁", options: ["၀.၃၅", "၀.၂၅", "၀.၁၅", "၀.၀၅"], answer: 1, explain: "၁.၀၀ − ၀.၇၅ = ၀.၂၅ ဖြစ်ပါသည်။" },
+        { q: "(ဃ) ၄.၆ + ၂.၃၅ = [ _____ ]", options: ["၆.၄၁", "၆.၉၅", "၆.၈၅", "၇.၀၅"], answer: 1, explain: "၄.၆၀ + ၂.၃၅ = ၆.၉၅ ဖြစ်ပါသည်။" }
+      ]
+    },
+    {
+      groupTitle: "၃။ အကြီး၊ အငယ် နှိုင်းယှဉ်၍ သင်္ကေတ (< , > , =) အမှန်ကို ရွေးပါ။ (၄ ခု)",
+      questions: [
+        { q: "(က) ၁.၅ + ၂.၅ [ _____ ] ၄.၀", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁.၅ + ၂.၅ = ၄.၀ ဖြစ်သောကြောင့် တူညီပါသည်။" },
+        { q: "(ခ) ၅.၀ − ၁.၂ [ _____ ] ၃.၅", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 0, explain: "၅.၀ − ၁.၂ = ၃.၈ ဖြစ်သဖြင့် ၃.၅ ထက် ပိုကြီးပါသည်။" },
+        { q: "(ဂ) ၀.၄ + ၀.၀၆ [ _____ ] ၀.၅", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 1, explain: "၀.၄၀ + ၀.၀၆ = ၀.၄၆ ဖြစ်သောကြောင့် ၀.၅၀ ထက် ငယ်ပါသည်။" },
+        { q: "(ဃ) ၃.၂ − ၀.၇ [ _____ ] ၁.၈ + ၀.၇", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၃.၂ − ၀.၇ = ၂.၅ ဖြစ်ပြီး ၁.၈ + ၀.၇ = ၂.၅ ဖြစ်သဖြင့် တူညီပါသည်။" }
+      ]
+    },
+    {
+      groupTitle: "၄။ တွက်ချက်၍ မှန်ကန်သော အဖြေကို ရွေးချယ်ပါ။ (၄ ခု)",
+      questions: [
+        { q: "(က) ၆.၄၅ + ၂.၈ ကို တွက်ချက်ပါ။", options: ["၆.၇၃", "၉.၂၅", "၈.၂၅", "၉.၁၅"], answer: 1, explain: "၆.၄၅ + ၂.၈၀ = ၉.၂၅ ဖြစ်ပါသည်။" },
+        { q: "(ခ) ၉.၃ − ၄.၇၅ ၏ အဖြေမှာ မည်သည်နည်း။", options: ["၅.၄၅", "၄.၅၅", "၄.၆၅", "၅.၅၅"], answer: 1, explain: "၉.၃၀ − ၄.၇၅ = ၄.၅၅ ဖြစ်ပါသည်။" },
+        { q: "(ဂ) ၁၂ − ၃.၆၈ ကို တွက်ချက်ပါ။", options: ["၉.၆၈", "၈.၃၂", "၈.၄၂", "၉.၃၂"], answer: 1, explain: "၁၂.၀၀ − ၃.၆၈ = ၈.၃၂ ဖြစ်ပါသည်။" },
+        { q: "(ဃ) ၀.၈ + ၀.၀၈ + ၀.၀၀၈ ၏ ပေါင်းလဒ်မှာ မည်သည်နည်း။", options: ["၀.၂၄", "၀.၈၈၈", "၈.၈၈", "၀.၀၈၈"], answer: 1, explain: "ဆယ်စုကိန်း ၈ ၊ ရာစုကိန်း ၈ ၊ ထောင်စုကိန်း ၈ ပေါင်းလျှင် ၀.၈၈၈ ဖြစ်ပါသည်။" }
+      ]
+    }
+  ];
+
+  let score = 0;
+
+  function initQuiz() {
+    score = 0;
+    document.getElementById('scoreText').innerText = toMyNum(score);
+    const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn) sendBtn.disabled = false;
+    const statusEl = document.getElementById('submitStatus');
+    if (statusEl) statusEl.innerText = '';
+
+    const container = document.getElementById('quizContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    quizGroups.forEach(group => {
+      const gHeader = document.createElement('div');
+      gHeader.className = 'exam-group-title';
+      gHeader.innerText = group.groupTitle;
+      container.appendChild(gHeader);
+
+      group.questions.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `<div><strong>${item.q}</strong></div>`;
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'quiz-options';
+
+        const fbDiv = document.createElement('div');
+        fbDiv.className = 'feedback';
+
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.innerText = opt;
+          btn.onclick = () => {
+            const allBtns = optsDiv.querySelectorAll('.opt-btn');
+            allBtns.forEach(b => b.disabled = true);
+            if (oIdx === item.answer) {
+              btn.classList.add('correct');
+              score++;
+              document.getElementById('scoreText').innerText = toMyNum(score);
+              fbDiv.style.color = '#15803d';
+              fbDiv.innerText = '✅ မှန်ပါတယ်! ' + item.explain;
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.answer].classList.add('correct');
+              fbDiv.style.color = '#b91c1c';
+              fbDiv.innerText = '❌ မှားသွားပါတယ်။ ' + item.explain;
+            }
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        div.appendChild(optsDiv);
+        div.appendChild(fbDiv);
+        container.appendChild(div);
+      });
+    });
+  }
+
+  function submitToGoogleForm() {
+    const name = document.getElementById('studentName').value.trim();
+    const roll = document.getElementById('studentRoll').value.trim();
+    const statusEl = document.getElementById('submitStatus');
+    const sendBtn = document.getElementById('sendBtn');
+
+    if (!name || !roll) {
+      statusEl.style.color = "#dc2626";
+      statusEl.innerText = "⚠️ ကျေးဇူးပြု၍ ကျောင်းသားအမည်နှင့် ခုံအမှတ်ကို အရင်ဖြည့်ပါ။";
+      return;
+    }
+
+    sendBtn.disabled = true;
+    statusEl.style.color = "#15803d";
+    statusEl.innerText = "⏳ ဆရာ/ဆရာမ၏ Google Sheet ထဲသို့ ပေးပို့နေပါသည်...";
+
+    const formData = new FormData();
+    formData.append(ENTRY_STUDENT_NAME, name);
+    formData.append(ENTRY_STUDENT_ROLL, roll);
+    formData.append(ENTRY_LESSON_TITLE, "ဒသမကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း (အပိုင်း ၂)");
+    formData.append(ENTRY_SCORE, `${toMyNum(score)} / ၁၅ (${score}/15)`);
+
+    fetch(GOOGLE_FORM_ACTION_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    }).then(() => {
+      statusEl.style.color = "#15803d";
+      statusEl.innerText = `✅ ဆရာ/ဆရာမထံသို့ ${name} (ခုံအမှတ် - ${roll}) ၏ ရမှတ် ${toMyNum(score)}/၁၅ ကို အောင်မြင်စွာ ပေးပို့ပြီးပါပြီ။`;
+    }).catch(() => {
+      sendBtn.disabled = false;
+      statusEl.style.color = "#dc2626";
+      statusEl.innerText = "❌ အင်တာနက်လိုင်း စစ်ဆေးပြီး ပြန်လည်ပေးပို့ကြည့်ပါ။";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    calcAlign();
+    renderProblems();
+    initQuiz();
+  });
+</script>
+</body>
+</html>

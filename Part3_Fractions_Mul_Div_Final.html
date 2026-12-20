@@ -7,49 +7,63 @@
   <style>
     * { box-sizing: border-box; font-family: "Pyidaungsu", "Noto Sans Myanmar", "Myanmar Text", sans-serif; }
     body { margin: 0; padding: 0; background-color: #f5f3ff; color: #1e293b; line-height: 1.8; }
-    header { background: linear-gradient(135deg, #7c3aed, #db2777); color: #ffffff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25); }
+    header { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #ffffff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
     header h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
     header p { margin: 0; font-size: 0.98rem; opacity: 0.95; }
     .container { max-width: 960px; margin: 20px auto; padding: 0 16px 40px 16px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
-    .tab-btn { background: #ffffff; border: 2px solid #ddd6fe; color: #6d28d9; padding: 12px 18px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn:hover { background: #f5f3ff; }
-    .tab-btn.active { background: #7c3aed; color: #ffffff; border-color: #7c3aed; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3); }
+    .tab-btn { background: #ffffff; border: 2px solid #ddd6fe; color: #5b21b6; padding: 12px 18px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn:hover { background: #ede9fe; }
+    .tab-btn.active { background: #6d28d9; color: #ffffff; border-color: #6d28d9; box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3); }
     .section { display: none; }
     .section.active { display: block; }
     .card { background: #ffffff; border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #ede9fe; }
-    .card h2 { margin-top: 0; color: #5b21b6; font-size: 1.3rem; border-bottom: 2px solid #ede9fe; padding-bottom: 8px; }
+    .card h2 { margin-top: 0; color: #4c1d95; font-size: 1.3rem; border-bottom: 2px solid #ede9fe; padding-bottom: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .shape-box { background: #faf5ff; border: 2px solid #e9d5ff; border-radius: 14px; padding: 16px; text-align: center; }
-    .shape-box h3 { margin: 8px 0; color: #6d28d9; font-size: 1.12rem; }
+    .shape-box { background: #faf5ff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 16px; text-align: center; }
+    .shape-box h3 { margin: 8px 0; color: #5b21b6; font-size: 1.12rem; }
     .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; font-weight: bold; line-height: 1.15; }
     .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 2px 5px; }
     .frac .den { padding: 2px 5px 0 5px; }
     .formula-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 6px 14px; border-radius: 10px; font-weight: bold; margin: 8px 0; font-size: 1rem; }
-    .example-box { background: #f3e8ff; border-left: 4px solid #7c3aed; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
-    .sandbox { background: #f5f3ff; border: 2px dashed #8b5cf6; border-radius: 16px; padding: 18px; margin-top: 14px; text-align: center; }
-    .controls { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 16px; }
-    .control-group { background: #ffffff; padding: 12px 16px; border-radius: 12px; border: 1px solid #ddd6fe; }
-    input[type="range"] { width: 150px; accent-color: #7c3aed; }
-    .items-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 540px; margin: 14px auto; padding: 14px; background: #ffffff; border: 2px solid #ddd6fe; border-radius: 12px; }
-    .item-dot { width: 38px; height: 38px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; border: 2px solid #cbd5e1; }
-    .item-dot.picked { background: #8b5cf6; color: #ffffff; border-color: #5b21b6; transform: scale(1.06); }
-    .result-panel { margin-top: 14px; font-size: 1.08rem; background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid #ddd6fe; }
+    .example-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
+
+    /* ကိုယ်တိုင်စမ်းသပ် တွက်စက် */
+    .calc-box { background: #ede9fe; border: 2px solid #c4b5fd; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .calc-box h3 { margin-top: 0; color: #4c1d95; font-size: 1.15rem; border-bottom: 1px dashed #c4b5fd; padding-bottom: 8px; }
+    .frac-input-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 16px 0; }
+    .mixed-editor { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; padding: 12px 14px; border-radius: 14px; border: 2px solid #6d28d9; box-shadow: 0 2px 8px rgba(109, 40, 217, 0.12); }
+    .whole-input { width: 70px; height: 54px; font-size: 1.3rem; font-weight: bold; text-align: center; border: 2px solid #ddd6fe; border-radius: 8px; color: #4c1d95; background: #f5f3ff; }
+    .frac-part-col { display: flex; flex-direction: column; align-items: center; }
+    .frac-part-col input { width: 95px; padding: 6px; font-size: 1.2rem; font-weight: bold; text-align: center; border: 2px solid #ddd6fe; border-radius: 8px; color: #4c1d95; }
+    .frac-part-col input:focus, .whole-input:focus { outline: none; border-color: #6d28d9; background: #ede9fe; }
+    .frac-line { width: 100%; height: 3px; background: #4c1d95; margin: 6px 0; border-radius: 2px; }
+    .op-select { padding: 12px 16px; font-size: 1.3rem; font-weight: bold; border: 2px solid #6d28d9; border-radius: 12px; background: #ffffff; color: #4c1d95; cursor: pointer; }
+    .calc-btn { background: #6d28d9; color: #ffffff; border: none; padding: 12px 22px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25); transition: 0.2s; }
+    .calc-btn:hover { background: #5b21b6; transform: translateY(-1px); }
+    .step-result-panel { background: #ffffff; border-left: 5px solid #6d28d9; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: left; font-size: 1.02rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .step-line { margin: 6px 0; padding: 8px 12px; background: #f8fafc; border-radius: 8px; }
+
+    /* စဉ်းစားရန် စာပုစ္ဆာများ */
     .problem-card { background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .problem-title { font-weight: bold; color: #b45309; font-size: 1.08rem; margin-bottom: 8px; }
     .step-box { display: none; background: #ffffff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
     .btn-action { background: #d97706; color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 8px; }
     .btn-action:hover { background: #b45309; }
-    .exam-group-title { background: #ede9fe; color: #5b21b6; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #7c3aed; }
+
+    /* လေ့ကျင့်ခန်း မေးခွန်းများ */
+    .exam-group-title { background: #ede9fe; color: #4c1d95; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #6d28d9; }
     .quiz-item { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
     .opt-btn { background: #ffffff; border: 2px solid #cbd5e1; padding: 10px 14px; border-radius: 10px; font-size: 1rem; cursor: pointer; text-align: left; transition: 0.15s; }
-    .opt-btn:hover:not(:disabled) { border-color: #7c3aed; background: #f5f3ff; }
+    .opt-btn:hover:not(:disabled) { border-color: #6d28d9; background: #f5f3ff; }
     .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
     .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .feedback { margin-top: 8px; font-weight: bold; font-size: 0.95rem; }
     .score-banner { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 16px; border-radius: 14px; text-align: center; font-size: 1.15rem; font-weight: bold; margin-top: 20px; }
     .reset-btn { background: #ffffff; color: #059669; border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-left: 12px; }
+
+    /* Google Form ပေးပို့ရန် အကွက် */
     .submit-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 18px; text-align: left; }
     .submit-box h3 { margin-top: 0; color: #166534; }
     .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
@@ -64,13 +78,13 @@
 
 <header>
   <h1>✖️➗ ပဉ္စမတန်း သင်္ချာ - အပိုင်းကိန်း မြှောက်ခြင်းနှင့် စားခြင်း (အပိုင်း ၃)</h1>
-  <p>ကိန်းပြည့်/အပိုင်းကိန်း မြှောက်နည်း၊ လှန်ကိန်းသုံး၍ စားနည်း နှင့် ရမှတ်ပေးပို့စနစ်</p>
+  <p>ကိန်းပြည့်/အပိုင်းကိန်း မြှောက်နည်း၊ လှန်ကိန်း (Reciprocal) ရှာနည်း နှင့် အပိုင်းကိန်း စားနည်း</p>
 </header>
 
 <div class="container">
   <div class="tabs">
     <button type="button" class="tab-btn active" onclick="showTab('learn', this)">၁။ ရုပ်ပုံနှင့် ရှင်းလင်းချက်</button>
-    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် အစုခွဲမြှောက်စက်</button>
+    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် တွက်စက် (အဖြေစစ်ရန်)</button>
     <button type="button" class="tab-btn" onclick="showTab('problems', this)">၃။ တွေးခေါ်စဉ်းစားရန် ပုစ္ဆာ (၆ ပုဒ်)</button>
     <button type="button" class="tab-btn" onclick="showTab('quiz', this)">၄။ လေ့ကျင့်ခန်း (၁၅ ခု) နှင့် ရမှတ်ပို့ရန်</button>
   </div>
@@ -79,90 +93,95 @@
   <div id="learn" class="section active">
     <div class="card">
       <h2>📘 အပိုင်းကိန်း မြှောက်ခြင်းနှင့် စားခြင်း သင်ခန်းစာ</h2>
-      <p>အပိုင်းကိန်းများ မြှောက်ခြင်းနှင့် စားခြင်း ပြုလုပ်ရာတွင် <strong>ပိုင်းခြေညှိရန် မလိုဘဲ</strong> တိုက်ရိုက်မြှောက်ခြင်း (သို့) လှန်ကိန်းပြောင်း၍ မြှောက်ခြင်း ပြုလုပ်ရပါသည်။</p>
+      <p>အပိုင်းကိန်းများ မြှောက်ရာတွင် <strong>ပိုင်းဝေအချင်းချင်း မြှောက်၍ ပိုင်းခြေအချင်းချင်း မြှောက်ရပါသည်</strong>။ စားရာတွင်မူ <strong>စားကိန်းကို လှန်ကိန်းပြောင်းပြီး မြှောက်ရပါသည်</strong>။</p>
 
       <div class="grid-2">
         <div class="shape-box">
-          <svg width="210" height="80" viewBox="0 0 210 80">
-            <circle cx="30" cy="25" r="12" fill="#8b5cf6"/>
-            <circle cx="62" cy="25" r="12" fill="#8b5cf6"/>
-            <circle cx="94" cy="25" r="12" fill="#8b5cf6"/>
-            <circle cx="126" cy="25" r="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-            <circle cx="30" cy="56" r="12" fill="#8b5cf6"/>
-            <circle cx="62" cy="56" r="12" fill="#8b5cf6"/>
-            <circle cx="94" cy="56" r="12" fill="#8b5cf6"/>
-            <circle cx="126" cy="56" r="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-          </svg>
           <h3>(က) ကိန်းပြည့်နှင့် အပိုင်းကိန်း မြှောက်ခြင်း</h3>
-          <p>ကိန်းပြည့်ကို <strong>ပိုင်းဝေနှင့်သာ မြှောက်ပြီး</strong> ပိုင်းခြေကို ဒီအတိုင်းထားပါ (ချေ၍ရလျှင် အရင်ချေပါ)။</p>
+          <p>ကိန်းပြည့်ကို <strong>ပိုင်းဝေ</strong> နှင့်သာ မြှောက်ပြီး ပိုင်းခြေကို ဒီအတိုင်းထားပါ။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၃</span><span class="den">၄</span></span> × ၈ = <span class="frac"><span class="num">၃ × ၈</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၂၄</span><span class="den">၄</span></span> = ၆
+            ၄ × <span class="frac"><span class="num">၂</span><span class="den">၉</span></span> = <span class="frac"><span class="num">၄ × ၂</span><span class="den">၉</span></span> = <strong><span class="frac"><span class="num">၈</span><span class="den">၉</span></span></strong>
           </div>
           <div class="example-box">
-            ပန်းသီး ၈ လုံး၏ ၃/၄ ပုံသည် <strong>၆ လုံး</strong> ဖြစ်သည်။ (အစု ၄ စု ခွဲ၍ ၃ စု ယူခြင်း)
+            <strong>အစုခွဲတွက်နည်း-</strong> ၁၂ ၏ ၂/၃ ပုံ = ၁၂ × ၂/၃ = ၂၄/၃ = <strong>၈</strong> ဖြစ်သည်။
           </div>
         </div>
 
         <div class="shape-box">
-          <h3>(ခ) အပိုင်းကိန်း အချင်းချင်း မြှောက်ခြင်း</h3>
-          <p><strong>ပိုင်းဝေအချင်းချင်း မြှောက်</strong> ပြီး <strong>ပိုင်းခြေအချင်းချင်း မြှောက်</strong> ပါ။</p>
+          <h3>(ခ) အပိုင်းကိန်းအချင်းချင်း မြှောက်ခြင်း</h3>
+          <p>ပိုင်းဝေနှင့် ပိုင်းဝေမြှောက်၊ ပိုင်းခြေနှင့် ပိုင်းခြေမြှောက်ပြီး အရှင်းဆုံးပုံစံ ချေပါ။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> × <span class="frac"><span class="num">၄</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၂ × ၄</span><span class="den">၃ × ၅</span></span> = <span class="frac"><span class="num">၈</span><span class="den">၁၅</span></span>
+            <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> × <span class="frac"><span class="num">၃</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၆</span><span class="den">၁၂</span></span> = <strong><span class="frac"><span class="num">၁</span><span class="den">၂</span></span></strong>
           </div>
           <div class="example-box">
-            <strong>မှတ်ရန်-</strong> အပေါ်ပိုင်းဝေနှင့် အောက်ပိုင်းခြေ ဘုံဆခွဲကိန်းဖြင့် ချေ၍ရလျှင် အရင်ချေပါက ပိုလွယ်ပါသည်။
+            <strong>အကြံပြုချက်-</strong> မမြှောက်မီ ထောင့်ဖြတ်ချေ၍ ရလျှင် အရင်ချေပါက ဂဏန်းသေးပြီး တွက်ရပိုလွယ်ပါသည်။
           </div>
         </div>
 
         <div class="shape-box">
           <h3>(ဂ) လှန်ကိန်း (Reciprocal) ရှာနည်း</h3>
-          <p>ပိုင်းဝေနှင့် ပိုင်းခြေကို <strong>အထက်အောက် နေရာလှန်လိုက်လျှင်</strong> လှန်ကိန်း ရပါသည်။</p>
+          <p>ပိုင်းဝေနှင့် ပိုင်းခြေကို <strong>အထက်အောက် ပြောင်းပြန်လှန်လိုက်ခြင်း</strong> ကို လှန်ကိန်း ဟု ခေါ်သည်။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၃</span><span class="den">၅</span></span> ၏ လှန်ကိန်း = <span class="frac"><span class="num">၅</span><span class="den">၃</span></span>
+            <span class="frac"><span class="num">၃</span><span class="den">၅</span></span> ၏ လှန်ကိန်း = <strong><span class="frac"><span class="num">၅</span><span class="den">၃</span></span></strong> &nbsp;|&nbsp; ၄ ၏ လှန်ကိန်း = <strong><span class="frac"><span class="num">၁</span><span class="den">၄</span></span></strong>
           </div>
           <div class="example-box">
-            ကိန်းပြည့် <strong>၄</strong> သည် ၄/၁ ဖြစ်သောကြောင့် ၄ ၏ လှန်ကိန်းသည် <strong>၁/၄</strong> ဖြစ်သည်။
+            ကိန်းပြည့် ၄ သည် ၄/၁ ဖြစ်သောကြောင့် လှန်ကိန်းမှာ <strong>၁/၄</strong> ဖြစ်သည်။
           </div>
         </div>
 
         <div class="shape-box">
-          <h3>(ဃ) အပိုင်းကိန်း စားနည်း</h3>
-          <p>အစား (÷) သင်္ကေတကို <strong>အမြှောက် (×) ပြောင်းပြီး</strong> ဒုတိယ အပိုင်းကိန်းကို <strong>လှန်ကိန်းပြောင်း၍</strong> မြှောက်ပါ။</p>
+          <h3>(ဃ) အပိုင်းကိန်း စားခြင်း (လှန်ကိန်းသုံး၍ မြှောက်နည်း)</h3>
+          <p><strong>"ရှေ့ကိန်းထား၊ အစားကို အမြှောက်ပြောင်း၊ နောက်ကိန်းကို လှန်ကိန်းပြောင်း"</strong> စည်းမျဉ်းဖြင့် တွက်ပါ။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> ÷ <span class="frac"><span class="num">၄</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> × <span class="frac"><span class="num">၅</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၁၀</span><span class="den">၁၂</span></span> = <span class="frac"><span class="num">၅</span><span class="den">၆</span></span>
+            <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> ÷ <span class="frac"><span class="num">၄</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၂</span><span class="den">၃</span></span> × <span class="frac"><span class="num">၅</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၁၀</span><span class="den">၁၂</span></span> = <strong><span class="frac"><span class="num">၅</span><span class="den">၆</span></span></strong>
           </div>
           <div class="example-box">
-            <strong>ဥပမာ-</strong> ၃/၄ ÷ ၃ = ၃/၄ × ၁/၃ = <strong>၁/၄</strong> ဖြစ်သည်။
+            <strong>ကိန်းရောပါလျှင်-</strong> အပိုင်းကိန်းမှား အရင်ပြောင်းပြီးမှ လှန်ကိန်းလှန်၍ မြှောက်ပါ။
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် အစုခွဲမြှောက်စက် -->
+  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် တွက်စက် (ကိန်းအကြီးများ ရိုက်ထည့်စစ်ဆေးနိုင်ရန်) -->
   <div id="interactive" class="section">
     <div class="card">
-      <h2>🎨 ကိုယ်တိုင်စမ်းသပ် အစုခွဲမြှောက်စက် (Fraction of a Whole)</h2>
-      <p>စုစုပေါင်း အရေအတွက်နှင့် အပိုင်းကိန်းကို ရွှေ့ကြည့်ပြီး အဖြေမည်မျှ ရသည်ကို တိုက်ရိုက်ကြည့်ရှုပါ။</p>
+      <h2>🧮 ကိုယ်တိုင်စမ်းသပ် အပိုင်းကိန်း အမြှောက်/အစား တွက်စက်</h2>
+      <p>စာအုပ်ထဲမှ ပုစ္ဆာများ တွက်ပြီးနောက် အဖြေမှန်/မမှန် စစ်ဆေးနိုင်ရန် <strong>မြန်မာဂဏန်း (၁၊ ၂၊ ၃)</strong> ဖြစ်စေ၊ <strong>အင်္ဂလိပ်ဂဏန်း (1, 2, 3)</strong> ဖြစ်စေ ရိုက်ထည့်တွက်ကြည့်ပါ။ *(ကိန်းပြည့်သက်သက် ဖြစ်ပါက ပိုင်းဝေနေရာတွင် ၀ သို့မဟုတ် ပိုင်းခြေ ၁ ထားနိုင်သလို ကိန်းပြည့်အကွက်တွင်သာ ဖြည့်ပြီး ပိုင်းဝေ ၀ ၊ ပိုင်းခြေ ၁ ထားနိုင်ပါသည်။ ရိုးရိုးအပိုင်းကိန်းဖြစ်ပါက ကိန်းပြည့်အကွက်ကို ဗလာထားပါ။)*</p>
 
-      <div class="sandbox">
-        <div class="controls">
-          <div class="control-group">
-            <label><strong>စုစုပေါင်း အလုံးအရေအတွက်:</strong> <span id="totVal">၁၂</span></label><br>
-            <input type="range" id="totRange" min="4" max="20" step="2" value="12" oninput="updateMulTool()">
+      <div class="calc-box">
+        <h3>လှန်ကိန်းပြောင်း၍ အဆင့်ဆင့် မြှောက်/စား တွက်ပြပေးသည့် စက်</h3>
+        <div class="frac-input-row">
+          <!-- ပထမကိန်း -->
+          <div class="mixed-editor">
+            <input type="text" id="w1" class="whole-input" value="" placeholder="ကိန်းပြည့်" title="ကိန်းရောဖြစ်မှသာ ဖြည့်ပါ" oninput="calcMulDiv()">
+            <div class="frac-part-col">
+              <input type="text" id="n1" value="၁၄" placeholder="ပိုင်းဝေ" oninput="calcMulDiv()">
+              <div class="frac-line"></div>
+              <input type="text" id="d1" value="၂၅" placeholder="ပိုင်းခြေ" oninput="calcMulDiv()">
+            </div>
           </div>
-          <div class="control-group">
-            <label><strong>ပိုင်းခြေ (ဘယ်နှစု ခွဲမည်နည်း):</strong> <span id="denVal">၄</span></label><br>
-            <input type="range" id="denRange" min="2" max="5" value="4" oninput="updateMulTool()">
+
+          <!-- အမြှောက် / အစား ရွေးရန် -->
+          <select id="opMulDiv" class="op-select" onchange="calcMulDiv()">
+            <option value="*">× (အမြှောက်)</option>
+            <option value="/" selected>÷ (အစား)</option>
+          </select>
+
+          <!-- ဒုတိယကိန်း -->
+          <div class="mixed-editor">
+            <input type="text" id="w2" class="whole-input" value="" placeholder="ကိန်းပြည့်" title="ကိန်းရောဖြစ်မှသာ ဖြည့်ပါ" oninput="calcMulDiv()">
+            <div class="frac-part-col">
+              <input type="text" id="n2" value="၇" placeholder="ပိုင်းဝေ" oninput="calcMulDiv()">
+              <div class="frac-line"></div>
+              <input type="text" id="d2" value="၁၅" placeholder="ပိုင်းခြေ" oninput="calcMulDiv()">
+            </div>
           </div>
-          <div class="control-group">
-            <label><strong>ပိုင်းဝေ (ဘယ်နှစု ယူမည်နည်း):</strong> <span id="numVal">၃</span></label><br>
-            <input type="range" id="numRange" min="1" max="4" value="3" oninput="updateMulTool()">
-          </div>
+
+          <button type="button" class="calc-btn" onclick="calcMulDiv()">အဆင့်ဆင့် တွက်ပြပါ 🔍</button>
         </div>
 
-        <div id="itemsGrid" class="items-grid"></div>
-        <div id="mulResult" class="result-panel"></div>
+        <div id="mulDivResult" class="step-result-panel"></div>
       </div>
     </div>
   </div>
@@ -213,6 +232,14 @@
     return String(n).split('').map(c => myDigits[parseInt(c)] !== undefined ? myDigits[parseInt(c)] : c).join('');
   }
 
+  function parseAnyInt(str, allowEmptyZero = false) {
+    const trimmed = String(str || '').trim();
+    if (trimmed === '' && allowEmptyZero) return 0;
+    const engStr = trimmed.replace(/[၀-၉]/g, d => myDigits.indexOf(d));
+    if (!/^\d+$/.test(engStr)) return NaN;
+    return parseInt(engStr, 10);
+  }
+
   function gcd(a, b) {
     return b === 0 ? a : gcd(b, a % b);
   }
@@ -225,71 +252,112 @@
     if (btn) btn.classList.add('active');
   }
 
-  function updateMulTool() {
-    let tot = parseInt(document.getElementById('totRange').value);
-    const den = parseInt(document.getElementById('denRange').value);
-    let num = parseInt(document.getElementById('numRange').value);
+  function calcMulDiv() {
+    const w1 = parseAnyInt(document.getElementById('w1').value, true);
+    const n1 = parseAnyInt(document.getElementById('n1').value, true);
+    const d1Raw = document.getElementById('d1').value.trim();
+    const d1 = (d1Raw === '' && w1 > 0 && n1 === 0) ? 1 : parseAnyInt(d1Raw, false);
 
-    // စုစုပေါင်းအရေအတွက်ကို ပိုင်းခြေဖြင့် ပြတ်အောင် ညှိပေးခြင်း
-    tot = Math.round(tot / den) * den;
-    if (tot < den) tot = den;
-    document.getElementById('totRange').value = tot;
+    const w2 = parseAnyInt(document.getElementById('w2').value, true);
+    const n2 = parseAnyInt(document.getElementById('n2').value, true);
+    const d2Raw = document.getElementById('d2').value.trim();
+    const d2 = (d2Raw === '' && w2 > 0 && n2 === 0) ? 1 : parseAnyInt(d2Raw, false);
 
-    if (num > den) num = den;
-    document.getElementById('numRange').max = den;
-    document.getElementById('numRange').value = num;
+    const op = document.getElementById('opMulDiv').value;
+    const panel = document.getElementById('mulDivResult');
 
-    document.getElementById('totVal').innerText = toMyNum(tot);
-    document.getElementById('denVal').innerText = toMyNum(den);
-    document.getElementById('numVal').innerText = toMyNum(num);
-
-    const pickedCount = (tot / den) * num;
-    const grid = document.getElementById('itemsGrid');
-    grid.innerHTML = '';
-
-    for (let i = 1; i <= tot; i++) {
-      const dot = document.createElement('div');
-      dot.className = 'item-dot' + (i <= pickedCount ? ' picked' : '');
-      dot.innerText = toMyNum(i);
-      grid.appendChild(dot);
+    if (isNaN(w1) || isNaN(n1) || isNaN(d1) || isNaN(w2) || isNaN(n2) || isNaN(d2) || d1 === 0 || d2 === 0) {
+      panel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ ပိုင်းဝေနှင့် ပိုင်းခြေ (သုည မဟုတ်သော ကိန်း) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</span>`;
+      return;
     }
 
-    document.getElementById('mulResult').innerHTML = `
-      <strong>တွက်ချက်ပုံ:</strong> <span style="color:#6d28d9; font-size:1.2rem; font-weight:bold;">${toMyNum(tot)} × (${toMyNum(num)}/${toMyNum(den)}) = (${toMyNum(tot)} ÷ ${toMyNum(den)}) × ${toMyNum(num)} = ${toMyNum(pickedCount)}</span><br>
-      (စုစုပေါင်း ${toMyNum(tot)} လုံးကို ${toMyNum(den)} စု ခွဲလျှင် ၁ စု၌ ${toMyNum(tot/den)} လုံး ရှိပြီး ${toMyNum(num)} စု ယူသဖြင့် <strong>${toMyNum(pickedCount)} လုံး</strong> ရပါသည်။)
-    `;
+    const impN1 = w1 * d1 + n1;
+    const impN2 = w2 * d2 + n2;
+
+    let stepsHtml = "";
+    let stepNum = 1;
+
+    if (w1 > 0 || w2 > 0) {
+      const t1 = w1 > 0 ? (n1 === 0 ? `${toMyNum(w1)} = ${toMyNum(impN1)}/${toMyNum(d1)}` : `${toMyNum(w1)} ${toMyNum(n1)}/${toMyNum(d1)} = ${toMyNum(impN1)}/${toMyNum(d1)}`) : `${toMyNum(n1)}/${toMyNum(d1)}`;
+      const t2 = w2 > 0 ? (n2 === 0 ? `${toMyNum(w2)} = ${toMyNum(impN2)}/${toMyNum(d2)}` : `${toMyNum(w2)} ${toMyNum(n2)}/${toMyNum(d2)} = ${toMyNum(impN2)}/${toMyNum(d2)}`) : `${toMyNum(n2)}/${toMyNum(d2)}`;
+      stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ ကိန်းပြည့်/ကိန်းရောကို အပိုင်းကိန်းမှား ပြောင်းခြင်း-</strong> ${t1} &nbsp;|&nbsp; ${t2}</div>`;
+    }
+
+    let mulN2 = impN2;
+    let mulD2 = d2;
+
+    if (op === '/') {
+      if (impN2 === 0) {
+        panel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ သုည (၀) ဖြင့် စား၍ မရပါ။</span>`;
+        return;
+      }
+      mulN2 = d2;
+      mulD2 = impN2;
+      stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ အစားကို အမြှောက်ပြောင်းပြီး နောက်ကိန်းကို လှန်ကိန်း (Reciprocal) လှန်ခြင်း-</strong><br>
+      (${toMyNum(impN1)}/${toMyNum(d1)}) ÷ (${toMyNum(impN2)}/${toMyNum(d2)}) = (${toMyNum(impN1)}/${toMyNum(d1)}) × <strong>(${toMyNum(mulN2)}/${toMyNum(mulD2)})</strong></div>`;
+    }
+
+    const rawNum = impN1 * mulN2;
+    const rawDen = d1 * mulD2;
+
+    stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ ပိုင်းဝေအချင်းချင်း၊ ပိုင်းခြေအချင်းချင်း မြှောက်ခြင်း-</strong><br>
+    (${toMyNum(impN1)} × ${toMyNum(mulN2)}) / (${toMyNum(d1)} × ${toMyNum(mulD2)}) = <strong>${toMyNum(rawNum)} / ${toMyNum(rawDen)}</strong></div>`;
+
+    if (rawNum === 0) {
+      panel.innerHTML = stepsHtml + `<div class="step-line"><strong>${toMyNum(stepNum)}။ နောက်ဆုံး အဖြေ:</strong> <strong style="color:#15803d; font-size:1.25rem;">၀ (သုည)</strong></div>`;
+      return;
+    }
+
+    const divisor = gcd(rawNum, rawDen);
+    const simpNum = rawNum / divisor;
+    const simpDen = rawDen / divisor;
+
+    let finalAnsText = `${toMyNum(simpNum)} / ${toMyNum(simpDen)}`;
+    if (simpDen === 1) {
+      finalAnsText = `${toMyNum(simpNum)} (ကိန်းပြည့်)`;
+    } else if (simpNum > simpDen) {
+      const whole = Math.floor(simpNum / simpDen);
+      const rem = simpNum % simpDen;
+      finalAnsText = `${toMyNum(simpNum)}/${toMyNum(simpDen)} (သို့) <strong>${toMyNum(whole)} ${toMyNum(rem)}/${toMyNum(simpDen)}</strong>`;
+    }
+
+    const simplifyNote = divisor > 1 ? `(မဟာဘုံဆခွဲကိန်း ${toMyNum(divisor)} ဖြင့် အရှင်းဆုံး ချေထားသည်)` : `(အရှင်းဆုံးပုံစံ ဖြစ်ပါသည်)`;
+
+    stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum)}။ နောက်ဆုံး အရှင်းဆုံး အဖြေ:</strong> <strong style="color:#15803d; font-size:1.25rem;">${finalAnsText}</strong> <span style="font-size:0.9rem; color:#475569;">${simplifyNote}</span></div>`;
+
+    panel.innerHTML = stepsHtml;
   }
 
   const problemsData = [
     {
-      title: "ပုစ္ဆာ (၁) - ကိန်းပြည့်နှင့် အပိုင်းကိန်း မြှောက်ခြင်း",
-      question: "အတန်းထဲတွင် ကျောင်းသား ၃၆ ဦး ရှိရာ ၂/၃ ပုံသည် ယောက်ျားလေးများ ဖြစ်သည်။ ယောက်ျားလေး ဦးရေ မည်မျှ ရှိသနည်း။",
-      steps: "ယောက်ျားလေး ဦးရေ = ၃၆ × ၂/၃<br>၃၆ ကို ၃ ဖြင့် စားလျှင် ၁၂ ရပြီး ၁၂ × ၂ = <strong>၂၄ ဦး</strong> ဖြစ်ပါသည်။"
+      title: "ပုစ္ဆာ (၁) - အစုအဖွဲ့ ခွဲဝေခြင်း (ကိန်းပြည့်နှင့် မြှောက်ခြင်း)",
+      question: "ခြင်းတောင်းထဲတွင် ပန်းသီး ၂၄ လုံး ရှိသည်။ မောင်မောင်က ပန်းသီးအားလုံး၏ ၃/၄ ပုံကို ယူလိုက်လျှင် ပန်းသီး ဘယ်နှလုံး ရသနည်း။",
+      steps: "၂၄ × ၃/၄ = (၂၄ ÷ ၄) × ၃ = ၆ × ၃ = <strong>၁၈ လုံး</strong> ရပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၂) - အပိုင်းကိန်း အချင်းချင်း မြှောက်ခြင်း",
-      question: "ခြံဝင်းတစ်ခု၏ ၃/၄ ပုံတွင် ဟင်းသီးဟင်းရွက် စိုက်ပျိုးထားပြီး ထိုစိုက်ခင်း၏ ၂/၅ ပုံတွင် ခရမ်းချဉ်ပင် စိုက်ထားသည်။ ခရမ်းချဉ်ပင် စိုက်ထားသော နေရာသည် ခြံဝင်းတစ်ခုလုံး၏ မည်မျှ ရှိသနည်း။",
-      steps: "ခရမ်းချဉ်စိုက်ခင်း = ၃/၄ × ၂/၅ = (၃ × ၂) / (၄ × ၅) = ၆/၂၀<br>အရှင်းဆုံးပုံစံ ချေလိုက်လျှင် <strong>၃/၁၀ ပုံ</strong> ဖြစ်ပါသည်။"
+      title: "ပုစ္ဆာ (၂) - အပိုင်းကိန်းအချင်းချင်း မြှောက်ခြင်း",
+      question: "လယ်ကွက်တစ်ကွက်၏ ၂/၃ ပုံတွင် စပါးစိုက်ထားသည်။ စပါးစိုက်ထားသော နေရာ၏ ၁/၂ ပုံတွင် ကောက်ညှင်းစပါး စိုက်ထားပါက လယ်ကွက်တစ်ခုလုံး၏ မည်မျှတွင် ကောက်ညှင်းစပါး စိုက်ထားသနည်း။",
+      steps: "၂/၃ × ၁/၂ = (၂ × ၁) / (၃ × ၂) = ၂/၆ = <strong>၁/၃ ပုံ</strong> ဖြစ်ပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၃) - အပိုင်းကိန်းကို ကိန်းပြည့်ဖြင့် စားခြင်း",
-      question: "ကိတ်မုန့် ၃/၄ လုံးကို ကလေး ၃ ဦး အညီအမျှ ခွဲဝေစားကြသည်။ ကလေးတစ်ဦးလျှင် ကိတ်မုန့် မည်မျှ ရသနည်း။",
-      steps: "တစ်ဦးရမည့်ဝေစု = ၃/၄ ÷ ၃<br>၃ ၏ လှန်ကိန်း ၁/၃ ဖြင့် မြှောက်လျှင် ၃/၄ × ၁/၃ = <strong>၁/၄ လုံး</strong> ရပါသည်။"
+      title: "ပုစ္ဆာ (၃) - ကြိုးအရှည်ကို အပိုင်းများ ဖြတ်ယူခြင်း (အစား)",
+      question: "အရှည် ၆ မီတာ ရှိသော ဖဲကြိုးတစ်ချောင်းကို တစ်ပိုင်းလျှင် ၃/၄ မီတာစီ ဖြတ်ယူလိုက်လျှင် ဖဲကြိုး ဘယ်နှပိုင်း ရမည်နည်း။",
+      steps: "၆ ÷ ၃/၄ = ၆ × ၄/၃ = ၂၄/၃ = <strong>၈ ပိုင်း</strong> ရပါမည်။"
     },
     {
-      title: "ပုစ္ဆာ (၄) - ကိန်းပြည့်ကို အပိုင်းကိန်းဖြင့် စားခြင်း",
-      question: "ဖဲကြိုး ၆ မီတာကို တစ်ပိုင်းလျှင် ၃/၄ မီတာစီ ဖြတ်ယူမည်ဆိုပါက ဖဲကြိုး အပိုင်းပေါင်း မည်မျှ ရမည်နည်း။",
-      steps: "ဖဲကြိုးအပိုင်းအရေအတွက် = ၆ ÷ ၃/၄<br>လှန်ကိန်း ၄/၃ ဖြင့် မြှောက်လျှင် ၆ × ၄/၃ = ၂၄/၃ = <strong>၈ ပိုင်း</strong> ရပါမည်။"
+      title: "ပုစ္ဆာ (၄) - ဖျော်ရည် ခွဲဝေတိုက်ကျွေးခြင်း",
+      question: "ခရားထဲတွင် သံပရာရည် ၃/၅ လီတာ ရှိသည်ကို လူ ၃ ဦး အညီအမျှ ခွဲသောက်ကြသည်။ တစ်ဦးလျှင် သံပရာရည် မည်မျှ သောက်ရသနည်း။",
+      steps: "၃/၅ ÷ ၃ = ၃/၅ × ၁/၃ = ၃/၁၅ = <strong>၁/၅ လီတာ</strong> သောက်ရပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၅) - ကိန်းရောနှင့် ကိန်းပြည့် မြှောက်ခြင်း",
-      question: "နွားနို့ တစ်ပုလင်းလျှင် ၁ ၁/၂ လီတာ ဆံ့သည်။ ထိုနွားနို့ ၄ ပုလင်းတွင် နွားနို့ စုစုပေါင်း မည်မျှ ရှိသနည်း။",
-      steps: "၁ ၁/၂ ကို အပိုင်းကိန်းမှား ပြောင်းလျှင် ၃/၂ ဖြစ်သည်။<br>စုစုပေါင်း = ၃/၂ × ၄ = ၁၂/၂ = <strong>၆ လီတာ</strong> ရှိပါသည်။"
+      title: "ပုစ္ဆာ (၅) - ကိန်းရော အပိုင်းကိန်း မြှောက်ခြင်း",
+      question: "စာအုပ်တစ်အုပ်၏ အထူသည် ၁ ၁/၂ စင်တီမီတာ ရှိသည်။ ထိုစာအုပ် ၄ အုပ် ထပ်ထားလျှင် စုစုပေါင်း အမြင့် မည်မျှ ရှိသနည်း။",
+      steps: "၁ ၁/၂ = ၃/၂ ဖြစ်သည်။<br>စုစုပေါင်း အမြင့် = ၃/၂ × ၄ = ၁၂/၂ = <strong>၆ စင်တီမီတာ</strong> ရှိပါသည်။"
     },
     {
       title: "ပုစ္ဆာ (၆) - အပိုင်းကိန်း အချင်းချင်း စားခြင်း",
-      question: "ဆန် ၄/၅ ပိဿာကို တစ်ထုပ်လျှင် ၂/၅ ပိဿာစီ အထုပ်ငယ်များ ထုပ်မည်ဆိုပါက အထုပ်ပေါင်း မည်မျှ ရမည်နည်း။",
-      steps: "အထုပ်အရေအတွက် = ၄/၅ ÷ ၂/၅ = ၄/၅ × ၅/၂ = ၂၀/၁၀ = <strong>၂ ထုပ်</strong> ရပါမည်။"
+      question: "ဆန် ၃/၄ ကီလိုဂရမ်ကို တစ်ထုပ်လျှင် ၁/၈ ကီလိုဂရမ်စီ အထုပ်ငယ်များ ထုပ်ပိုးလိုက်လျှင် ဆန်ထုပ် ဘယ်နှထုပ် ရမည်နည်း။",
+      steps: "၃/၄ ÷ ၁/၈ = ၃/၄ × ၈/၁ = ၂၄/၄ = <strong>၆ ထုပ်</strong> ရပါမည်။"
     }
   ];
 
@@ -319,36 +387,36 @@
     {
       groupTitle: "၁။ မှားလျှင် (မှား)၊ မှန်လျှင် (မှန်) ရွေးချယ်ပါ။ (၃ ခု)",
       questions: [
-        { q: "(က) ၂/၇ ၏ လှန်ကိန်း (Reciprocal) သည် ၇/၂ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "ပိုင်းဝေနှင့် ပိုင်းခြေ အထက်အောက် လှန်လိုက်လျှင် ၇/၂ ရသောကြောင့် မှန်ပါသည်။" },
-        { q: "(ခ) အပိုင်းကိန်း အချင်းချင်း မြှောက်သည့်အခါ ပိုင်းခြေတူအောင် အရင်ညှိရမည်။", options: ["မှန်", "မှား"], answer: 1, explain: "အပိုင်းကိန်း မြှောက်ရာတွင် ပိုင်းခြေညှိရန် မလိုဘဲ ပိုင်းဝေချင်း၊ ပိုင်းခြေချင်း တိုက်ရိုက်မြှောက်ရပါသည်။" },
-        { q: "(ဂ) ၄ ÷ ၁/၂ ၏ အဖြေသည် ၈ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၄ × ၂/၁ = ၈ ဖြစ်သောကြောင့် မှန်ပါသည်။" }
+        { q: "(က) ၄/၇ ၏ လှန်ကိန်း (Reciprocal) သည် ၇/၄ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "ပိုင်းဝေနှင့် ပိုင်းခြေ အထက်အောက် ပြောင်းပြန်လှန်လိုက်လျှင် ၇/၄ ရပါသည်။" },
+        { q: "(ခ) ၁/၂ ÷ ၁/၂ ၏ အဖြေသည် ၁/၄ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 1, explain: "၁/၂ ÷ ၁/၂ = ၁/၂ × ၂/၁ = ၁ သာ ဖြစ်ပါသည်။" },
+        { q: "(ဂ) ကိန်းပြည့် ၅ ၏ လှန်ကိန်းသည် ၁/၅ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၅ = ၅/၁ ဖြစ်သောကြောင့် လှန်ကိန်းမှာ ၁/၅ ဖြစ်ပါသည်။" }
       ]
     },
     {
       groupTitle: "၂။ ကွက်လပ်ဖြည့်ရန် အဖြေမှန်ကို ရွေးချယ်ပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၅/၈ ၏ လှန်ကိန်းသည် [ _____ ] ဖြစ်သည်။", options: ["၅/၈", "၈/၅", "၃/၈", "၁/၅"], answer: 1, explain: "၅/၈ ကို အထက်အောက် လှန်လိုက်လျှင် ၈/၅ ဖြစ်ပါသည်။" },
-        { q: "(ခ) ၂/၃ × ၃/၅ = [ _____ ] (အရှင်းဆုံးပုံစံ)", options: ["၆/၁၅", "၂/၅", "၅/၈", "၃/၅"], answer: 1, explain: "(၂×၃)/(၃×၅) = ၆/၁၅ ဖြစ်ပြီး ၃ ဖြင့် ချေလိုက်လျှင် ၂/၅ ရပါသည်။" },
-        { q: "(ဂ) ၃/၄ ÷ ၁/၂ = ၃/၄ × [ _____ ]", options: ["၁/၂", "၂/၁", "၄/၃", "၃/၂"], answer: 1, explain: "အစားကို အမြှောက်ပြောင်းလျှင် ၁/၂ ၏ လှန်ကိန်း ၂/၁ ဖြင့် မြှောက်ရပါသည်။" },
-        { q: "(ဃ) ၂၀ ၏ ၃/၄ ပုံသည် [ _____ ] ဖြစ်သည်။", options: ["၁၂", "၁၅", "၁၆", "၁၈"], answer: 1, explain: "၂၀ × ၃/၄ = (၂၀ ÷ ၄) × ၃ = ၅ × ၃ = ၁၅ ဖြစ်ပါသည်။" }
+        { q: "(က) ၃ × ၂/၇ = [ _____ ]", options: ["၆/၂၁", "၆/၇", "၅/၇", "၂/၂၁"], answer: 1, explain: "၃ × ၂ = ၆ ဖြစ်သောကြောင့် ၆/၇ ရပါသည်။" },
+        { q: "(ခ) ၂/၃ ÷ ၅/၄ = ၂/၃ × [ _____ ]", options: ["၅/၄", "၄/၅", "၃/၂", "၁/၅"], answer: 1, explain: "စားကိန်း ၅/၄ ကို လှန်ကိန်းပြောင်းလျှင် ၄/၅ ဖြစ်ပါသည်။" },
+        { q: "(ဂ) ၂/၅ × [ _____ ] = ၁", options: ["၂/၅", "၅/၂", "၁/၅", "၅"], answer: 1, explain: "အပိုင်းကိန်းတစ်ခုနှင့် ၎င်း၏ လှန်ကိန်း မြှောက်လျှင် အမြဲတမ်း ၁ ရပါသည်။" },
+        { q: "(ဃ) ၁၅ ၏ ၂/၅ ပုံသည် [ _____ ] ဖြစ်သည်။", options: ["၃", "၆", "၁၀", "၅"], answer: 1, explain: "၁၅ × ၂/၅ = ၃၀/၅ = ၆ ဖြစ်ပါသည်။" }
       ]
     },
     {
       groupTitle: "၃။ အကြီး၊ အငယ် နှိုင်းယှဉ်၍ သင်္ကေတ (< , > , =) အမှန်ကို ရွေးပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၁/၂ × ၁/၂ [ _____ ] ၁/၄", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁/၂ × ၁/၂ = ၁/၄ ဖြစ်သောကြောင့် တူညီပါသည်။" },
-        { q: "(ခ) ၆ × ၁/၃ [ _____ ] ၆ ÷ ၃", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၆ × ၁/၃ = ၂ ဖြစ်ပြီး ၆ ÷ ၃ = ၂ ဖြစ်သောကြောင့် တူညီပါသည်။" },
-        { q: "(ဂ) ၃ ÷ ၁/၂ [ _____ ] ၃ × ၁/၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 0, explain: "၃ ÷ ၁/၂ = ၆ ဖြစ်ပြီး ၃ × ၁/၂ = ၁ ၁/၂ ဖြစ်သဖြင့် ၆ က ပိုကြီးပါသည်။" },
-        { q: "(ဃ) ၂/၅ × ၁ [ _____ ] ၂/၅ ÷ ၁", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "မည်သည့်ကိန်းကိုမဆို ၁ ဖြင့် မြှောက်သည်ဖြစ်စေ၊ စားသည်ဖြစ်စေ မူလတန်ဖိုးသာ ရပါသည်။" }
+        { q: "(က) ၁/၂ × ၁/၂ [ _____ ] ၁/၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 1, explain: "၁/၂ × ၁/၂ = ၁/၄ ဖြစ်သောကြောင့် ၁/၂ ထက် ငယ်ပါသည်။" },
+        { q: "(ခ) ၄ ÷ ၁/၂ [ _____ ] ၄ × ၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၄ ÷ ၁/၂ = ၄ × ၂/၁ = ၈ ဖြစ်သောကြောင့် တူညီပါသည်။" },
+        { q: "(ဂ) ၃/၄ × ၄/၃ [ _____ ] ၁", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁၂/၁၂ = ၁ ဖြစ်သောကြောင့် တူညီပါသည်။" },
+        { q: "(ဃ) ၆ × ၂/၃ [ _____ ] ၃", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 0, explain: "၆ × ၂/၃ = ၁၂/၃ = ၄ ဖြစ်သဖြင့် ၃ ထက် ပိုကြီးပါသည်။" }
       ]
     },
     {
       groupTitle: "၄။ တွက်ချက်၍ မှန်ကန်သော အဖြေကို ရွေးချယ်ပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၃/၅ × ၁၀ ကို တွက်ချက်ပါ။", options: ["၃", "၅", "၆", "၃၀"], answer: 2, explain: "(၃ × ၁၀) / ၅ = ၃၀ / ၅ = ၆ ဖြစ်ပါသည်။" },
-        { q: "(ခ) ၄/၉ ÷ ၂/၃ ၏ အရှင်းဆုံးပုံစံ အဖြေမှာ မည်သည်နည်း။", options: ["၈/၂၇", "၂/၃", "၆/၉", "၃/၂"], answer: 1, explain: "၄/၉ × ၃/၂ = ၁၂/၁၈ ဖြစ်ပြီး ၆ ဖြင့် ချေလိုက်လျှင် ၂/၃ ရပါသည်။" },
-        { q: "(ဂ) ၁ ၁/၃ × ၃ ၏ အဖြေမှာ မည်သည်နည်း။", options: ["၃", "၄", "၅", "၆"], answer: 1, explain: "၁ ၁/၃ = ၄/၃ ဖြစ်သောကြောင့် ၄/၃ × ၃ = ၄ ဖြစ်ပါသည်။" },
-        { q: "(ဃ) မုန့် ၅ ချပ်ကို တစ်ယောက်လျှင် ၁/၂ ချပ်စီ ဝေပေးပါက လူဘယ်နှယောက် ရမည်နည်း။", options: ["၅ ယောက်", "၈ ယောက်", "၁၀ ယောက်", "၁၂ ယောက်"], answer: 2, explain: "၅ ÷ ၁/၂ = ၅ × ၂ = ၁၀ ယောက် ရပါမည်။" }
+        { q: "(က) ၃/၄ × ၂/၅ ၏ အရှင်းဆုံးပုံစံ အဖြေမှာ မည်သည်နည်း။", options: ["၆/၂၀", "၃/၁၀", "၅/၉", "၁၅/၈"], answer: 1, explain: "၃/၄ × ၂/၅ = ၆/၂၀ ဖြစ်ပြီး ၂ ဖြင့် ချေလိုက်လျှင် ၃/၁၀ ရပါသည်။" },
+        { q: "(ခ) ၃/၅ ÷ ၃/၁၀ ကို တွက်ချက်ပါ။", options: ["၉/၅၀", "၂", "၁/၂", "၃"], answer: 1, explain: "၃/၅ × ၁၀/၃ = ၃၀/၁၅ = ၂ ရပါသည်။" },
+        { q: "(ဂ) ၄/၉ ÷ ၂ ၏ အဖြေမှာ မည်သည်နည်း။", options: ["၈/၉", "၂/၉", "၄/၁၈", "၂/၁၈"], answer: 1, explain: "၄/၉ × ၁/၂ = ၄/၁၈ = ၂/၉ ရပါသည်။" },
+        { q: "(ဃ) ၁ ၁/၃ × ၃ ကို တွက်ချက်ပါ။", options: ["၃ ၁/၃", "၄", "၃", "၄ ၁/၃"], answer: 1, explain: "၁ ၁/၃ = ၄/၃ ဖြစ်သောကြောင့် ၄/၃ × ၃ = ၄ ရပါသည်။" }
       ]
     }
   ];
@@ -452,7 +520,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    updateMulTool();
+    calcMulDiv();
     renderProblems();
     initQuiz();
   });

@@ -3,108 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ပဉ္စမတန်း သင်္ချာ - အပိုင်းကိန်းများ သင်ခန်းစာ ပင်မစာမျက်နှာ</title>
+  <title>ပဉ္စမတန်း သင်္ချာ - ပင်မ သင်ခန်းစာ မာတိကာ</title>
   <style>
     * { box-sizing: border-box; font-family: "Pyidaungsu", "Noto Sans Myanmar", "Myanmar Text", sans-serif; }
-    body { margin: 0; padding: 0; background-color: #f0f4f8; color: #1e293b; line-height: 1.8; }
-    header { background: linear-gradient(135deg, #1e3a8a, #2563eb, #0d9488); color: #ffffff; padding: 36px 20px; text-align: center; box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25); }
+    body { margin: 0; padding: 0; background-color: #f8fafc; color: #1e293b; line-height: 1.75; }
+    header { background: linear-gradient(135deg, #1d4ed8, #4f46e5, #7c3aed); color: #ffffff; padding: 34px 18px; text-align: center; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25); }
     header h1 { margin: 0 0 8px 0; font-size: 1.85rem; }
     header p { margin: 0; font-size: 1.05rem; opacity: 0.95; }
-    .badge-top { display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 4px 14px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 10px; font-weight: bold; }
-    .container { max-width: 960px; margin: 28px auto; padding: 0 18px 50px 18px; }
-    .intro-box { background: #ffffff; border-radius: 16px; padding: 20px 24px; margin-bottom: 26px; border-left: 6px solid #2563eb; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
-    .intro-box h2 { margin: 0 0 6px 0; color: #1e3a8a; font-size: 1.25rem; }
-    .intro-box p { margin: 0; color: #475569; font-size: 0.98rem; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .lesson-card { background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); border: 2px solid #e2e8f0; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .lesson-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14); }
-    .card-top { padding: 22px 20px; color: #ffffff; text-align: center; }
-    .bg-part1 { background: linear-gradient(135deg, #2563eb, #4f46e5); }
-    .bg-part2 { background: linear-gradient(135deg, #0d9488, #0284c7); }
-    .bg-part3 { background: linear-gradient(135deg, #7c3aed, #db2777); }
-    .part-num { display: inline-block; background: rgba(255, 255, 255, 0.25); padding: 3px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: bold; margin-bottom: 8px; }
-    .card-top h3 { margin: 0; font-size: 1.3rem; }
-    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .topic-list { margin: 0 0 18px 0; padding-left: 20px; color: #334155; font-size: 0.96rem; }
-    .topic-list li { margin-bottom: 6px; }
-    .btn-enter { display: block; text-align: center; text-decoration: none; padding: 12px 16px; border-radius: 12px; font-weight: bold; font-size: 1.02rem; color: #ffffff; transition: opacity 0.2s; }
-    .btn-enter:hover { opacity: 0.92; }
-    .btn-p1 { background: #2563eb; }
-    .btn-p2 { background: #0d9488; }
-    .btn-p3 { background: #7c3aed; }
-    footer { text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 36px; padding-top: 18px; border-top: 1px solid #cbd5e1; }
+    .badge-top { display: inline-block; background: rgba(255,255,255,0.2); padding: 5px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; }
+    .container { max-width: 1020px; margin: 28px auto; padding: 0 16px 50px 16px; }
+    .chapter-header { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px 0; padding-bottom: 10px; border-bottom: 3px solid #cbd5e1; }
+    .chapter-header h2 { margin: 0; font-size: 1.4rem; color: #0f172a; }
+    .chapter-tag { padding: 4px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: bold; color: #ffffff; }
+    .tag-frac { background: #2563eb; }
+    .tag-dec { background: #ea580c; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .lesson-card { background: #ffffff; border-radius: 18px; padding: 22px; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06); border: 2px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .lesson-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12); }
+    .part-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.88rem; font-weight: bold; margin-bottom: 10px; width: fit-content; }
+    .lesson-card h3 { margin: 0 0 8px 0; font-size: 1.2rem; color: #1e293b; }
+    .lesson-card p { margin: 0 0 16px 0; font-size: 0.95rem; color: #475569; }
+    .features-list { list-style: none; padding: 0; margin: 0 0 18px 0; font-size: 0.9rem; color: #334155; }
+    .features-list li { margin-bottom: 5px; }
+    .start-btn { display: block; text-align: center; text-decoration: none; color: #ffffff; font-weight: bold; padding: 12px 16px; border-radius: 12px; font-size: 1rem; transition: opacity 0.2s; }
+    .start-btn:hover { opacity: 0.9; }
+
+    /* အပိုင်းတစ်ခုချင်းစီ အရောင်ခွဲခြားမှု */
+    .c-f1 { border-color: #bfdbfe; } .c-f1 .part-pill { background: #dbeafe; color: #1d4ed8; } .c-f1 .start-btn { background: #2563eb; }
+    .c-f2 { border-color: #bae6fd; } .c-f2 .part-pill { background: #e0f2fe; color: #0369a1; } .c-f2 .start-btn { background: #0284c7; }
+    .c-f3 { border-color: #ddd6fe; } .c-f3 .part-pill { background: #ede9fe; color: #5b21b6; } .c-f3 .start-btn { background: #6d28d9; }
+
+    .c-d1 { border-color: #fed7aa; } .c-d1 .part-pill { background: #ffedd5; color: #c2410c; } .c-d1 .start-btn { background: #ea580c; }
+    .c-d2 { border-color: #bbf7d0; } .c-d2 .part-pill { background: #dcfce7; color: #15803d; } .c-d2 .start-btn { background: #16a34a; }
+    .c-d3 { border-color: #fbcfe8; } .c-d3 .part-pill { background: #fce7f3; color: #9d174d; } .c-d3 .start-btn { background: #be185d; }
+
+    .info-footer { margin-top: 40px; background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px; padding: 18px 22px; text-align: center; color: #1e3a8a; font-size: 0.96rem; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="badge-top">မြန်မာသင်ရိုးသစ် • ပဉ္စမတန်း (Grade 5)</div>
-  <h1>📐 သင်္ချာသင်ခန်းစာ - အပိုင်းကိန်းများ (Fractions)</h1>
-  <p>ရုပ်ပုံရှင်းလင်းချက်၊ လက်တွေ့စမ်းသပ် ပုံဖော်စက်၊ စာပုစ္ဆာများ နှင့် လေ့ကျင့်ခန်းများ</p>
+  <div class="badge-top">🇲🇲 မြန်မာသင်ရိုးသစ် (Grade 5 Mathematics)</div>
+  <h1>📐 ပဉ္စမတန်း သင်္ချာ - အပြန်အလှန် လေ့လာရေး ဝက်ဘ်ဆိုက်</h1>
+  <p>ရုပ်ပုံရှင်းလင်းချက်များ၊ အဆင့်ဆင့် အဖြေစစ် တွက်စက်များ၊ စာပုစ္ဆာများ နှင့် လေ့ကျင့်ခန်းများ</p>
 </header>
 
 <div class="container">
-  <div class="intro-box">
-    <h2>👋 ကျောင်းသား/ကျောင်းသူများ မင်္ဂလာပါ</h2>
-    <p>အောက်ဖော်ပြပါ သင်ခန်းစာ အပိုင်း (၃) ပိုင်းကို အစဉ်လိုက် ဝင်ရောက်လေ့လာပါ။ သင်ခန်းစာတစ်ခုစီ၏ နောက်ဆုံးအခန်းတွင် မေးခွန်း (၁၅) ခု ဖြေဆိုပြီး သင်၏ အမည်နှင့် ခုံအမှတ်ကို ဖြည့်သွင်း၍ <strong>"ဆရာ့ထံ ရမှတ်ပေးပို့မည်"</strong> ခလုတ်ကို နှိပ်ပေးပါ။</p>
+
+  <!-- အခန်းကြီး (၁) အပိုင်းကိန်းများ -->
+  <div class="chapter-header">
+    <span class="chapter-tag tag-frac">သင်ခန်းစာ (၁)</span>
+    <h2>အပိုင်းကိန်းများ (Fractions)</h2>
   </div>
 
   <div class="cards-grid">
-    <!-- အပိုင်း (၁) -->
-    <div class="lesson-card">
-      <div class="card-top bg-part1">
-        <div class="part-num">အပိုင်း (၁)</div>
+    <div class="lesson-card c-f1">
+      <div>
+        <span class="part-pill">အပိုင်း (၁)</span>
         <h3>အပိုင်းကိန်း အခြေခံနှင့် နှိုင်းယှဉ်ခြင်း</h3>
-      </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li>အပိုင်းကိန်းစစ်၊ အပိုင်းကိန်းမှား နှင့် ကိန်းရော</li>
-          <li>တန်ဖိုးတူ အပိုင်းကိန်းနှင့် အရှင်းဆုံးပုံစံ</li>
-          <li>အကြီး/အငယ် (&lt;, &gt;, =) နှိုင်းယှဉ်ခြင်း</li>
-          <li>စာပုစ္ဆာ (၆) ပုဒ် နှင့် လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        <p>အပိုင်းကိန်းစစ်၊ အပိုင်းကိန်းမှား၊ ကိန်းရော ပြောင်းနည်း၊ အရှင်းဆုံးပုံစံ ဖွဲ့နည်းနှင့် နှိုင်းယှဉ်နည်း။</p>
+        <ul class="features-list">
+          <li>✅ အရှင်းဆုံးပုံစံ နှင့် နှိုင်းယှဉ်တွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
         </ul>
-        <a href="Part1_Fractions_Basics_Final.html" class="btn-enter btn-p1">အပိုင်း (၁) စတင်လေ့လာမည် →</a>
       </div>
+      <a href="Part1_Fractions_Basics_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
     </div>
 
-    <!-- အပိုင်း (၂) -->
-    <div class="lesson-card">
-      <div class="card-top bg-part2">
-        <div class="part-num">အပိုင်း (၂)</div>
+    <div class="lesson-card c-f2">
+      <div>
+        <span class="part-pill">အပိုင်း (၂)</span>
         <h3>အပိုင်းကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း</h3>
-      </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li>ပိုင်းခြေတူ အပိုင်းကိန်း ပေါင်း/နှုတ်နည်း</li>
-          <li>ပိုင်းခြေမတူလျှင် ဘုံပိုင်းခြေညှိ၍ တွက်နည်း</li>
-          <li>ကိန်းပြည့်နှင့် ကိန်းရော ပေါင်း/နှုတ်နည်း</li>
-          <li>စာပုစ္ဆာ (၆) ပုဒ် နှင့် လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        <p>ပိုင်းခြေတူ/မတူ အပိုင်းကိန်းများ ဘုံပိုင်းခြေညှိ၍ ပေါင်း/နှုတ်နည်းနှင့် ကိန်းရော ပေါင်း/နှုတ်နည်း။</p>
+        <ul class="features-list">
+          <li>✅ ဘုံပိုင်းခြေညှိ အပေါင်း/အနှုတ် တွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
         </ul>
-        <a href="Part2_Fractions_Add_Sub_Final.html" class="btn-enter btn-p2">အပိုင်း (၂) စတင်လေ့လာမည် →</a>
       </div>
+      <a href="Part2_Fractions_Add_Sub_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
     </div>
 
-    <!-- အပိုင်း (၃) -->
-    <div class="lesson-card">
-      <div class="card-top bg-part3">
-        <div class="part-num">အပိုင်း (၃)</div>
+    <div class="lesson-card c-f3">
+      <div>
+        <span class="part-pill">အပိုင်း (၃)</span>
         <h3>အပိုင်းကိန်း မြှောက်ခြင်းနှင့် စားခြင်း</h3>
-      </div>
-      <div class="card-body">
-        <ul class="topic-list">
-          <li>ကိန်းပြည့်နှင့် အပိုင်းကိန်း မြှောက်နည်း</li>
-          <li>အပိုင်းကိန်း အချင်းချင်း မြှောက်နည်း</li>
-          <li>လှန်ကိန်း (Reciprocal) သုံး၍ စားနည်း</li>
-          <li>စာပုစ္ဆာ (၆) ပုဒ် နှင့် လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        <p>ကိန်းပြည့်နှင့် အပိုင်းကိန်း မြှောက်/စားနည်း၊ လှန်ကိန်း (Reciprocal) ရှာနည်းနှင့် အစားတွက်နည်း။</p>
+        <ul class="features-list">
+          <li>✅ လှန်ကိန်းပြောင်း အမြှောက်/အစား တွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
         </ul>
-        <a href="Part3_Fractions_Mul_Div_Final.html" class="btn-enter btn-p3">အပိုင်း (၃) စတင်လေ့လာမည် →</a>
       </div>
+      <a href="Part3_Fractions_Mul_Div_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
     </div>
   </div>
 
-  <footer>
-    ပဉ္စမတန်း သင်္ချာ သင်ထောက်ကူ ဝက်ဘ်ဆိုက် • ကျောင်းသား/ကျောင်းသူများ အောင်မြင်ကြပါစေ
-  </footer>
+  <!-- အခန်းကြီး (၂) ဒသမကိန်းများ -->
+  <div class="chapter-header">
+    <span class="chapter-tag tag-dec">သင်ခန်းစာ (၂)</span>
+    <h2>ဒသမကိန်းများ (Decimals)</h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="lesson-card c-d1">
+      <div>
+        <span class="part-pill">အပိုင်း (၁)</span>
+        <h3>ဒသမကိန်း အခြေခံနှင့် နှိုင်းယှဉ်ခြင်း</h3>
+        <p>ဆယ်စုကိန်း၊ ရာစုကိန်း၊ ထောင်စုကိန်း တန်ဖိုးများ၊ အပိုင်းကိန်းနှင့် ဒသမကိန်း အပြန်အလှန်ပြောင်းနည်း။</p>
+        <ul class="features-list">
+          <li>✅ နေရာလိုက်တန်ဖိုး နှင့် ပြောင်းလဲတွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        </ul>
+      </div>
+      <a href="Part1_Decimals_Basics_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
+    </div>
+
+    <div class="lesson-card c-d2">
+      <div>
+        <span class="part-pill">အပိုင်း (၂)</span>
+        <h3>ဒသမကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း</h3>
+        <p>ဒသမအမှတ် တစ်တန်းတည်း တည့်၍ ပေါင်း/နှုတ်နည်း၊ သုညဖြည့်တွက်နည်းနှင့် ကိန်းပြည့်မှ နှုတ်နည်း။</p>
+        <ul class="features-list">
+          <li>✅ ဒသမနေရာတည့် ဇယားကွက် တွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        </ul>
+      </div>
+      <a href="Part2_Decimals_Add_Sub_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
+    </div>
+
+    <div class="lesson-card c-d3">
+      <div>
+        <span class="part-pill">အပိုင်း (၃)</span>
+        <h3>ဒသမကိန်း မြှောက်ခြင်းနှင့် စားခြင်း</h3>
+        <p>၁၀၊ ၁၀၀၊ ၁၀၀၀ တို့ဖြင့် ဒသမအမှတ်ရွှေ့ မြှောက်/စားနည်းနှင့် ကိန်းပြည့်/ဒသမကိန်း မြှောက်/စားနည်း။</p>
+        <ul class="features-list">
+          <li>✅ ကိန်းအကြီး အမြှောက်/အစား တွက်စက်</li>
+          <li>✅ စာပုစ္ဆာ (၆) ပုဒ် + လေ့ကျင့်ခန်း (၁၅) ခု</li>
+        </ul>
+      </div>
+      <a href="Part3_Decimals_Mul_Div_Final.html" class="start-btn">သင်ခန်းစာ ဖွင့်မည် →</a>
+    </div>
+  </div>
+
+  <div class="info-footer">
+    <strong>💡 ကျောင်းသား/သူများအတွက် လမ်းညွှန်-</strong> သင်ခန်းစာတစ်ခုစီ၏ နောက်ဆုံးအခန်းတွင် လေ့ကျင့်ခန်း (၁၅) ခု ဖြေဆိုပြီးပါက မိမိအမည်နှင့် ခုံအမှတ် ဖြည့်သွင်း၍ ဆရာ/ဆရာမထံ တိုက်ရိုက် ရမှတ်ပေးပို့နိုင်ပါသည်။
+  </div>
+
 </div>
 
 </body>

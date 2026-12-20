@@ -6,54 +6,64 @@
   <title>ပဉ္စမတန်း သင်္ချာ - အပိုင်းကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း (အပိုင်း ၂)</title>
   <style>
     * { box-sizing: border-box; font-family: "Pyidaungsu", "Noto Sans Myanmar", "Myanmar Text", sans-serif; }
-    body { margin: 0; padding: 0; background-color: #f4f6fb; color: #1e293b; line-height: 1.8; }
-    header { background: linear-gradient(135deg, #0d9488, #0284c7); color: #ffffff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); }
+    body { margin: 0; padding: 0; background-color: #f0f9ff; color: #1e293b; line-height: 1.8; }
+    header { background: linear-gradient(135deg, #0284c7, #0d9488); color: #ffffff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
     header h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
     header p { margin: 0; font-size: 0.98rem; opacity: 0.95; }
     .container { max-width: 960px; margin: 20px auto; padding: 0 16px 40px 16px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
-    .tab-btn { background: #ffffff; border: 2px solid #99f6e4; color: #0f766e; padding: 12px 18px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn:hover { background: #f0fdfa; }
-    .tab-btn.active { background: #0d9488; color: #ffffff; border-color: #0d9488; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3); }
+    .tab-btn { background: #ffffff; border: 2px solid #bae6fd; color: #0369a1; padding: 12px 18px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn:hover { background: #e0f2fe; }
+    .tab-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
     .section { display: none; }
     .section.active { display: block; }
-    .card { background: #ffffff; border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #ccfbf1; }
-    .card h2 { margin-top: 0; color: #115e59; font-size: 1.3rem; border-bottom: 2px solid #ccfbf1; padding-bottom: 8px; }
+    .card { background: #ffffff; border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #e0f2fe; }
+    .card h2 { margin-top: 0; color: #0c4a6e; font-size: 1.3rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .shape-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; text-align: center; }
-    .shape-box h3 { margin: 8px 0; color: #0f766e; font-size: 1.12rem; }
+    .shape-box h3 { margin: 8px 0; color: #0369a1; font-size: 1.12rem; }
     .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; font-weight: bold; line-height: 1.15; }
     .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 2px 5px; }
     .frac .den { padding: 2px 5px 0 5px; }
     .formula-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 6px 14px; border-radius: 10px; font-weight: bold; margin: 8px 0; font-size: 1rem; }
-    .example-box { background: #f0fdfa; border-left: 4px solid #0d9488; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
-    .sandbox { background: #f0fdfa; border: 2px dashed #14b8a6; border-radius: 16px; padding: 18px; margin-top: 14px; text-align: center; }
-    .controls { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 16px; }
-    .control-group { background: #ffffff; padding: 12px 16px; border-radius: 12px; border: 1px solid #99f6e4; }
-    input[type="range"] { width: 150px; accent-color: #0d9488; }
-    .bar-container { display: flex; max-width: 560px; height: 54px; margin: 14px auto; border: 3px solid #115e59; border-radius: 10px; overflow: hidden; background: #ffffff; }
-    .bar-part { flex: 1; border-right: 2px solid #115e59; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.92rem; }
-    .bar-part:last-child { border-right: none; }
-    .bar-part.f1 { background: #38bdf8; color: #ffffff; }
-    .bar-part.f2 { background: #fb923c; color: #ffffff; }
-    .legend { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; font-size: 0.95rem; font-weight: bold; }
-    .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; margin-right: 5px; }
-    .result-panel { margin-top: 14px; font-size: 1.08rem; background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid #99f6e4; }
+    .example-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px; text-align: left; margin-top: 10px; font-size: 0.96rem; }
+
+    /* ကိုယ်တိုင်စမ်းသပ် တွက်စက် */
+    .calc-box { background: #e0f2fe; border: 2px solid #7dd3fc; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .calc-box h3 { margin-top: 0; color: #0c4a6e; font-size: 1.15rem; border-bottom: 1px dashed #7dd3fc; padding-bottom: 8px; }
+    .frac-input-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 16px 0; }
+    .mixed-editor { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; padding: 12px 14px; border-radius: 14px; border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12); }
+    .whole-input { width: 70px; height: 54px; font-size: 1.3rem; font-weight: bold; text-align: center; border: 2px solid #bae6fd; border-radius: 8px; color: #0c4a6e; background: #f0f9ff; }
+    .frac-part-col { display: flex; flex-direction: column; align-items: center; }
+    .frac-part-col input { width: 95px; padding: 6px; font-size: 1.2rem; font-weight: bold; text-align: center; border: 2px solid #bae6fd; border-radius: 8px; color: #0c4a6e; }
+    .frac-part-col input:focus, .whole-input:focus { outline: none; border-color: #0284c7; background: #e0f2fe; }
+    .frac-line { width: 100%; height: 3px; background: #0c4a6e; margin: 6px 0; border-radius: 2px; }
+    .op-select { padding: 12px 16px; font-size: 1.3rem; font-weight: bold; border: 2px solid #0284c7; border-radius: 12px; background: #ffffff; color: #0c4a6e; cursor: pointer; }
+    .calc-btn { background: #0284c7; color: #ffffff; border: none; padding: 12px 22px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25); transition: 0.2s; }
+    .calc-btn:hover { background: #0369a1; transform: translateY(-1px); }
+    .step-result-panel { background: #ffffff; border-left: 5px solid #0284c7; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: left; font-size: 1.02rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .step-line { margin: 6px 0; padding: 8px 12px; background: #f8fafc; border-radius: 8px; }
+
+    /* စဉ်းစားရန် စာပုစ္ဆာများ */
     .problem-card { background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .problem-title { font-weight: bold; color: #b45309; font-size: 1.08rem; margin-bottom: 8px; }
     .step-box { display: none; background: #ffffff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
     .btn-action { background: #d97706; color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 8px; }
     .btn-action:hover { background: #b45309; }
-    .exam-group-title { background: #ccfbf1; color: #115e59; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #0d9488; }
+
+    /* လေ့ကျင့်ခန်း မေးခွန်းများ */
+    .exam-group-title { background: #e0f2fe; color: #0c4a6e; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 1.08rem; margin: 22px 0 12px 0; border-left: 5px solid #0284c7; }
     .quiz-item { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
     .opt-btn { background: #ffffff; border: 2px solid #cbd5e1; padding: 10px 14px; border-radius: 10px; font-size: 1rem; cursor: pointer; text-align: left; transition: 0.15s; }
-    .opt-btn:hover:not(:disabled) { border-color: #0d9488; background: #f0fdfa; }
+    .opt-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; }
     .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
     .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .feedback { margin-top: 8px; font-weight: bold; font-size: 0.95rem; }
     .score-banner { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 16px; border-radius: 14px; text-align: center; font-size: 1.15rem; font-weight: bold; margin-top: 20px; }
     .reset-btn { background: #ffffff; color: #059669; border: none; padding: 8px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-left: 12px; }
+
+    /* Google Form ပေးပို့ရန် အကွက် */
     .submit-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 18px; margin-top: 18px; text-align: left; }
     .submit-box h3 { margin-top: 0; color: #166534; }
     .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
@@ -68,13 +78,13 @@
 
 <header>
   <h1>➕➖ ပဉ္စမတန်း သင်္ချာ - အပိုင်းကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း (အပိုင်း ၂)</h1>
-  <p>ပိုင်းခြေတူ/မတူ အပိုင်းကိန်းများ၊ ကိန်းရော အပိုင်းကိန်း ပေါင်းခြင်း/နှုတ်ခြင်း နှင့် ရမှတ်ပေးပို့စနစ်</p>
+  <p>ပိုင်းခြေတူ/မတူ အပိုင်းကိန်းများ ပေါင်း/နှုတ်နည်း၊ ကိန်းရော ပေါင်း/နှုတ်နည်း နှင့် စာပုစ္ဆာများ</p>
 </header>
 
 <div class="container">
   <div class="tabs">
     <button type="button" class="tab-btn active" onclick="showTab('learn', this)">၁။ ရုပ်ပုံနှင့် ရှင်းလင်းချက်</button>
-    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် ပေါင်း/နှုတ်စက်</button>
+    <button type="button" class="tab-btn" onclick="showTab('interactive', this)">၂။ ကိုယ်တိုင်စမ်းသပ် တွက်စက် (အဖြေစစ်ရန်)</button>
     <button type="button" class="tab-btn" onclick="showTab('problems', this)">၃။ တွေးခေါ်စဉ်းစားရန် ပုစ္ဆာ (၆ ပုဒ်)</button>
     <button type="button" class="tab-btn" onclick="showTab('quiz', this)">၄။ လေ့ကျင့်ခန်း (၁၅ ခု) နှင့် ရမှတ်ပို့ရန်</button>
   </div>
@@ -83,43 +93,35 @@
   <div id="learn" class="section active">
     <div class="card">
       <h2>📘 အပိုင်းကိန်း ပေါင်းခြင်းနှင့် နှုတ်ခြင်း သင်ခန်းစာ</h2>
-      <p>အပိုင်းကိန်းများကို ပေါင်းခြင်း သို့မဟုတ် နှုတ်ခြင်း ပြုလုပ်ရာတွင် <strong>ပိုင်းခြေများ တူညီရန်</strong> အရေးကြီးပါသည်။</p>
+      <p>အပိုင်းကိန်းများကို ပေါင်းခြင်း သို့မဟုတ် နှုတ်ခြင်း ပြုလုပ်ရာတွင် <strong>ပိုင်းခြေများ တူညီရန်</strong> လိုအပ်ပါသည်။</p>
 
       <div class="grid-2">
         <div class="shape-box">
-          <svg width="210" height="85" viewBox="0 0 210 85">
-            <rect x="10" y="20" width="38" height="40" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-            <rect x="48" y="20" width="38" height="40" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
-            <rect x="86" y="20" width="38" height="40" fill="#fb923c" stroke="#0369a1" stroke-width="2"/>
-            <rect x="124" y="20" width="38" height="40" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-            <rect x="162" y="20" width="38" height="40" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+          <svg width="200" height="55" viewBox="0 0 200 55">
+            <rect x="10" y="10" width="36" height="35" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <rect x="46" y="10" width="36" height="35" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <rect x="82" y="10" width="36" height="35" fill="#fbbf24" stroke="#0369a1" stroke-width="2"/>
+            <rect x="118" y="10" width="36" height="35" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <rect x="154" y="10" width="36" height="35" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
           </svg>
-          <h3>(က) ပိုင်းခြေတူ ပေါင်းခြင်း / နှုတ်ခြင်း</h3>
-          <p>ပိုင်းခြေကို ဒီအတိုင်းထားပြီး <strong>ပိုင်းဝေအချင်းချင်း</strong> ပေါင်းခြင်း (သို့) နှုတ်ခြင်း ပြုလုပ်ပါ။</p>
+          <h3>(က) ပိုင်းခြေတူ ပေါင်းခြင်းနှင့် နှုတ်ခြင်း</h3>
+          <p>ပိုင်းခြေကို မပြောင်းဘဲ <strong>ပိုင်းဝေအချင်းချင်း</strong> ပေါင်းခြင်း (သို့) နှုတ်ခြင်း ပြုလုပ်ပါ။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၂</span><span class="den">၅</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၂ + ၁</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၃</span><span class="den">၅</span></span>
+            <span class="frac"><span class="num">၂</span><span class="den">၅</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၂ + ၁</span><span class="den">၅</span></span> = <strong><span class="frac"><span class="num">၃</span><span class="den">၅</span></span></strong>
           </div>
           <div class="example-box">
-            <strong>အနှုတ် ဥပမာ-</strong> ၄/၅ − ၁/၅ = (၄ − ၁)/၅ = <strong>၃/၅</strong> ဖြစ်သည်။
+            <strong>အနှုတ်ဥပမာ-</strong> ၄/၇ − ၁/၇ = (၄ − ၁)/၇ = <strong>၃/၇</strong> ဖြစ်သည်။
           </div>
         </div>
 
         <div class="shape-box">
-          <svg width="210" height="85" viewBox="0 0 210 85">
-            <rect x="10" y="15" width="90" height="25" fill="#38bdf8" stroke="#0f766e" stroke-width="2"/>
-            <rect x="100" y="15" width="90" height="25" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-            <rect x="10" y="48" width="45" height="25" fill="#38bdf8" stroke="#0f766e" stroke-width="2"/>
-            <rect x="55" y="48" width="45" height="25" fill="#38bdf8" stroke="#0f766e" stroke-width="2"/>
-            <rect x="100" y="48" width="45" height="25" fill="#fb923c" stroke="#0f766e" stroke-width="2"/>
-            <rect x="145" y="48" width="45" height="25" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-          </svg>
-          <h3>(ခ) ပိုင်းခြေမတူလျှင် ဘုံပိုင်းခြေညှိခြင်း</h3>
-          <p>ပိုင်းခြေမတူပါက အငယ်ဆုံးဘုံဆတိုးကိန်း (LCM) ဖြင့် <strong>ပိုင်းခြေတူအောင်</strong> အရင်ပြောင်းပါ။</p>
+          <h3>(ခ) ပိုင်းခြေမတူလျှင် ဘုံပိုင်းခြေညှိ၍ တွက်ခြင်း</h3>
+          <p>ပိုင်းခြေ (၂) ခု၏ <strong>အငယ်ဆုံးဘုံဆတိုးကိန်း (LCM)</strong> ကို ဘုံပိုင်းခြေအဖြစ် ညှိပြီးမှ ပေါင်း/နှုတ်ပါ။</p>
           <div class="formula-badge">
-            <span class="frac"><span class="num">၁</span><span class="den">၂</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၂</span><span class="den">၄</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၃</span><span class="den">၄</span></span>
+            <span class="frac"><span class="num">၁</span><span class="den">၃</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၆</span></span> = <span class="frac"><span class="num">၂</span><span class="den">၆</span></span> + <span class="frac"><span class="num">၁</span><span class="den">၆</span></span> = <span class="frac"><span class="num">၃</span><span class="den">၆</span></span> = <strong><span class="frac"><span class="num">၁</span><span class="den">၂</span></span></strong>
           </div>
           <div class="example-box">
-            ၁/၂ ကို အပေါ်အောက် ၂ ဖြင့် မြှောက်၍ ၂/၄ ပြောင်းပြီးမှ ၁/၄ နှင့် ပေါင်းရပါသည်။
+            <strong>သတိပြုရန်-</strong> ရလာသော အဖြေကို အမြဲတမ်း <strong>အရှင်းဆုံးပုံစံ</strong> သို့ ပြောင်းပေးရပါမည်။
           </div>
         </div>
 
@@ -127,57 +129,66 @@
           <h3>(ဂ) ကိန်းပြည့်မှ အပိုင်းကိန်း နှုတ်ခြင်း</h3>
           <p>ကိန်းပြည့် <strong>၁</strong> ကို ပိုင်းခြေနှင့် တူညီသော အပိုင်းကိန်း (ဥပမာ - ၄/၄ ၊ ၅/၅) အဖြစ် ပြောင်း၍ နှုတ်ပါ။</p>
           <div class="formula-badge">
-            ၁ − <span class="frac"><span class="num">၂</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၅</span><span class="den">၅</span></span> − <span class="frac"><span class="num">၂</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၃</span><span class="den">၅</span></span>
+            ၁ − <span class="frac"><span class="num">၃</span><span class="den">၅</span></span> = <span class="frac"><span class="num">၅</span><span class="den">၅</span></span> − <span class="frac"><span class="num">၃</span><span class="den">၅</span></span> = <strong><span class="frac"><span class="num">၂</span><span class="den">၅</span></span></strong>
           </div>
           <div class="example-box">
-            <strong>ဥပမာ-</strong> ၃ − ၁/၄ တွင် ၃ = ၂ + ၄/၄ ဖြစ်သဖြင့် ၂ + (၄/၄ − ၁/၄) = <strong>၂ ၃/၄</strong> ရသည်။
+            <strong>ဥပမာ-</strong> ၃ − ၁/၄ = ၂ ၄/၄ − ၁/၄ = <strong>၂ ၃/၄</strong> ဖြစ်သည်။
           </div>
         </div>
 
         <div class="shape-box">
-          <h3>(ဃ) ကိန်းရော အပိုင်းကိန်း ပေါင်း/နှုတ်နည်း</h3>
-          <p>ကိန်းပြည့်အချင်းချင်း သီးသန့်ပေါင်း/နှုတ်ပြီး အပိုင်းကိန်းအချင်းချင်း သီးသန့်ပေါင်း/နှုတ်ပါ (သို့မဟုတ် အပိုင်းကိန်းမှား ပြောင်းတွက်ပါ)။</p>
+          <h3>(ဃ) ကိန်းရော အပိုင်းကိန်းများ ပေါင်း/နှုတ်ခြင်း</h3>
+          <p>ကိန်းရောများကို <strong>အပိုင်းကိန်းမှား</strong> အဖြစ် အရင်ပြောင်းပြီး ဘုံပိုင်းခြေညှိ တွက်ချက်လျှင် အမှားနည်းပါသည်။</p>
           <div class="formula-badge">
-            ၁ <span class="frac"><span class="num">၁</span><span class="den">၃</span></span> + ၂ <span class="frac"><span class="num">၁</span><span class="den">၃</span></span> = (၁+၂) + (<span class="frac"><span class="num">၁</span><span class="den">၃</span></span>+<span class="frac"><span class="num">၁</span><span class="den">၃</span></span>) = ၃ <span class="frac"><span class="num">၂</span><span class="den">၃</span></span>
+            ၁ <span class="frac"><span class="num">၁</span><span class="den">၂</span></span> + ၂ <span class="frac"><span class="num">၁</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၃</span><span class="den">၂</span></span> + <span class="frac"><span class="num">၉</span><span class="den">၄</span></span> = <span class="frac"><span class="num">၁၅</span><span class="den">၄</span></span> = <strong>၃ <span class="frac"><span class="num">၃</span><span class="den">၄</span></span></strong>
           </div>
           <div class="example-box">
-            အပိုင်းကိန်းချင်း ပေါင်းလဒ်သည် အပိုင်းကိန်းမှား ဖြစ်နေလျှင် ကိန်းရောသို့ ထပ်မံပြောင်းပေးရမည်။
+            အဖြေသည် အပိုင်းကိန်းမှား ဖြစ်နေပါက နောက်ဆုံးတွင် <strong>ကိန်းရော</strong> ပြန်ဖွဲ့ပေးပါ။
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် ပေါင်း/နှုတ်စက် -->
+  <!-- အခန်း (၂) ကိုယ်တိုင်စမ်းသပ် တွက်စက် (ကိန်းအကြီးများ ရိုက်ထည့်စစ်ဆေးနိုင်ရန်) -->
   <div id="interactive" class="section">
     <div class="card">
-      <h2>🎨 ကိုယ်တိုင်စမ်းသပ် အပိုင်းကိန်း အပေါင်း/အနှုတ် ပုံဖော်စက်</h2>
-      <p>ပိုင်းခြေတူ အပိုင်းကိန်း (၂) ခု၏ ပိုင်းဝေများကို ရွှေ့ကြည့်ပြီး ပေါင်းလဒ်နှင့် ကျန်ရှိသောအပိုင်းကို လေ့လာပါ။</p>
+      <h2>🧮 ကိုယ်တိုင်စမ်းသပ် အပိုင်းကိန်း အပေါင်း/အနှုတ် တွက်စက်</h2>
+      <p>စာအုပ်ထဲမှ ပုစ္ဆာများ တွက်ပြီးနောက် အဖြေမှန်/မမှန် စစ်ဆေးနိုင်ရန် <strong>မြန်မာဂဏန်း (၁၊ ၂၊ ၃)</strong> ဖြစ်စေ၊ <strong>အင်္ဂလိပ်ဂဏန်း (1, 2, 3)</strong> ဖြစ်စေ ရိုက်ထည့်တွက်ကြည့်ပါ။ *(ရိုးရိုးအပိုင်းကိန်း ဖြစ်ပါက ရှေ့ဆုံး ကိန်းပြည့်အကွက်ကို ဗလာထားပါ။)*</p>
 
-      <div class="sandbox">
-        <div class="controls">
-          <div class="control-group">
-            <label><strong>ပိုင်းခြေ (စုစုပေါင်းအပိုင်း):</strong> <span id="denVal">၈</span></label><br>
-            <input type="range" id="denRange" min="3" max="12" value="8" oninput="updateAddSub()">
+      <div class="calc-box">
+        <h3>ဘုံပိုင်းခြေညှိ၍ အဆင့်ဆင့် ပေါင်း/နှုတ် တွက်ပြပေးသည့် စက်</h3>
+        <div class="frac-input-row">
+          <!-- ပထမကိန်း -->
+          <div class="mixed-editor">
+            <input type="text" id="w1" class="whole-input" value="" placeholder="ကိန်းပြည့်" title="ကိန်းရောဖြစ်မှသာ ဖြည့်ပါ" oninput="calcAddSub()">
+            <div class="frac-part-col">
+              <input type="text" id="n1" value="၁၃" placeholder="ပိုင်းဝေ" oninput="calcAddSub()">
+              <div class="frac-line"></div>
+              <input type="text" id="d1" value="၂၄" placeholder="ပိုင်းခြေ" oninput="calcAddSub()">
+            </div>
           </div>
-          <div class="control-group">
-            <label><strong>ပထမ အပိုင်းကိန်း (အပြာ):</strong> <span id="n1Val">၃</span></label><br>
-            <input type="range" id="n1Range" min="1" max="7" value="3" oninput="updateAddSub()">
+
+          <!-- အပေါင်း / အနှုတ် ရွေးရန် -->
+          <select id="opAddSub" class="op-select" onchange="calcAddSub()">
+            <option value="+">+ (အပေါင်း)</option>
+            <option value="-">− (အနှုတ်)</option>
+          </select>
+
+          <!-- ဒုတိယကိန်း -->
+          <div class="mixed-editor">
+            <input type="text" id="w2" class="whole-input" value="" placeholder="ကိန်းပြည့်" title="ကိန်းရောဖြစ်မှသာ ဖြည့်ပါ" oninput="calcAddSub()">
+            <div class="frac-part-col">
+              <input type="text" id="n2" value="၇" placeholder="ပိုင်းဝေ" oninput="calcAddSub()">
+              <div class="frac-line"></div>
+              <input type="text" id="d2" value="၁၈" placeholder="ပိုင်းခြေ" oninput="calcAddSub()">
+            </div>
           </div>
-          <div class="control-group">
-            <label><strong>ဒုတိယ အပိုင်းကိန်း (လိမ္မော်):</strong> <span id="n2Val">၂</span></label><br>
-            <input type="range" id="n2Range" min="1" max="5" value="2" oninput="updateAddSub()">
-          </div>
+
+          <button type="button" class="calc-btn" onclick="calcAddSub()">အဆင့်ဆင့် တွက်ပြပါ 🔍</button>
         </div>
 
-        <div class="legend">
-          <span><span class="dot" style="background:#38bdf8;"></span>ပထမ အပိုင်းကိန်း</span>
-          <span><span class="dot" style="background:#fb923c;"></span>ဒုတိယ အပိုင်းကိန်း</span>
-          <span><span class="dot" style="background:#ffffff; border:1px solid #115e59;"></span>ကျန်ရှိသော အပိုင်း</span>
-        </div>
-
-        <div id="addBar" class="bar-container"></div>
-        <div id="addResult" class="result-panel"></div>
+        <div id="addSubResult" class="step-result-panel"></div>
       </div>
     </div>
   </div>
@@ -228,8 +239,20 @@
     return String(n).split('').map(c => myDigits[parseInt(c)] !== undefined ? myDigits[parseInt(c)] : c).join('');
   }
 
+  function parseAnyInt(str, allowEmptyZero = false) {
+    const trimmed = String(str || '').trim();
+    if (trimmed === '' && allowEmptyZero) return 0;
+    const engStr = trimmed.replace(/[၀-၉]/g, d => myDigits.indexOf(d));
+    if (!/^\d+$/.test(engStr)) return NaN;
+    return parseInt(engStr, 10);
+  }
+
   function gcd(a, b) {
     return b === 0 ? a : gcd(b, a % b);
+  }
+
+  function lcm(a, b) {
+    return (a * b) / gcd(a, b);
   }
 
   function showTab(tabId, btn) {
@@ -240,77 +263,110 @@
     if (btn) btn.classList.add('active');
   }
 
-  function updateAddSub() {
-    const den = parseInt(document.getElementById('denRange').value);
-    let n1 = parseInt(document.getElementById('n1Range').value);
-    let n2 = parseInt(document.getElementById('n2Range').value);
+  function calcAddSub() {
+    const w1 = parseAnyInt(document.getElementById('w1').value, true);
+    const n1 = parseAnyInt(document.getElementById('n1').value, false);
+    const d1 = parseAnyInt(document.getElementById('d1').value, false);
 
-    if (n1 >= den) n1 = den - 1;
-    document.getElementById('n1Range').max = den - 1;
-    document.getElementById('n1Range').value = n1;
+    const w2 = parseAnyInt(document.getElementById('w2').value, true);
+    const n2 = parseAnyInt(document.getElementById('n2').value, false);
+    const d2 = parseAnyInt(document.getElementById('d2').value, false);
 
-    const maxN2 = den - n1;
-    if (n2 > maxN2) n2 = maxN2;
-    document.getElementById('n2Range').max = maxN2;
-    document.getElementById('n2Range').value = n2;
+    const op = document.getElementById('opAddSub').value;
+    const panel = document.getElementById('addSubResult');
 
-    document.getElementById('denVal').innerText = toMyNum(den);
-    document.getElementById('n1Val').innerText = toMyNum(n1);
-    document.getElementById('n2Val').innerText = toMyNum(n2);
-
-    const bar = document.getElementById('addBar');
-    bar.innerHTML = '';
-
-    for (let i = 1; i <= den; i++) {
-      const part = document.createElement('div');
-      part.className = 'bar-part';
-      if (i <= n1) part.classList.add('f1');
-      else if (i <= n1 + n2) part.classList.add('f2');
-      part.innerText = `၁/${toMyNum(den)}`;
-      bar.appendChild(part);
+    if (isNaN(w1) || isNaN(n1) || isNaN(d1) || isNaN(w2) || isNaN(n2) || isNaN(d2) || d1 === 0 || d2 === 0) {
+      panel.innerHTML = `<span style="color:#dc2626; font-weight:bold;">⚠️ ပိုင်းဝေနှင့် ပိုင်းခြေ (သုည မဟုတ်သော ကိန်း) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</span>`;
+      return;
     }
 
-    const sumNum = n1 + n2;
-    const remNum = den - sumNum;
-    const g = gcd(sumNum, den);
-    const simpStr = (g > 1) ? ` = <strong>${toMyNum(sumNum/g)}/${toMyNum(den/g)}</strong> (အရှင်းဆုံးပုံစံ)` : '';
+    const impN1 = w1 * d1 + n1;
+    const impN2 = w2 * d2 + n2;
 
-    document.getElementById('addResult').innerHTML = `
-      <strong>ပေါင်းလဒ်:</strong> <span style="color:#0f766e; font-size:1.2rem; font-weight:bold;">${toMyNum(n1)}/${toMyNum(den)} + ${toMyNum(n2)}/${toMyNum(den)} = ${toMyNum(sumNum)}/${toMyNum(den)}</span>${simpStr}<br>
-      <strong>တစ်ခုလုံး (၁) မှ နှုတ်လျှင် ကျန်ရှိမည့်အပိုင်း:</strong> ၁ − ${toMyNum(sumNum)}/${toMyNum(den)} = <strong>${toMyNum(remNum)}/${toMyNum(den)}</strong>
-    `;
+    let stepsHtml = "";
+    let stepNum = 1;
+
+    if (w1 > 0 || w2 > 0) {
+      const term1Str = w1 > 0 ? `${toMyNum(w1)} ${toMyNum(n1)}/${toMyNum(d1)} = ${toMyNum(impN1)}/${toMyNum(d1)}` : `${toMyNum(n1)}/${toMyNum(d1)}`;
+      const term2Str = w2 > 0 ? `${toMyNum(w2)} ${toMyNum(n2)}/${toMyNum(d2)} = ${toMyNum(impN2)}/${toMyNum(d2)}` : `${toMyNum(n2)}/${toMyNum(d2)}`;
+      stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ ကိန်းရောကို အပိုင်းကိန်းမှား ပြောင်းခြင်း-</strong> ${term1Str} &nbsp;|&nbsp; ${term2Str}</div>`;
+    }
+
+    const commonDen = lcm(d1, d2);
+    const mul1 = commonDen / d1;
+    const mul2 = commonDen / d2;
+    const adjN1 = impN1 * mul1;
+    const adjN2 = impN2 * mul2;
+
+    if (d1 !== d2) {
+      stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ ဘုံပိုင်းခြေ (LCM = ${toMyNum(commonDen)}) ညှိခြင်း-</strong><br>
+      (${toMyNum(adjN1)} / ${toMyNum(commonDen)}) ${op === '+' ? '+' : '−'} (${toMyNum(adjN2)} / ${toMyNum(commonDen)})</div>`;
+    } else {
+      stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum++)}။ ပိုင်းခြေတူ ဖြစ်သောကြောင့် ပိုင်းဝေအချင်းချင်း တွက်ခြင်း-</strong><br>
+      (${toMyNum(impN1)} ${op === '+' ? '+' : '−'} ${toMyNum(impN2)}) / ${toMyNum(commonDen)}</div>`;
+    }
+
+    if (op === '-' && adjN1 < adjN2) {
+      panel.innerHTML = stepsHtml + `<div class="step-line" style="color:#dc2626; font-weight:bold;">⚠️ ပထမအပိုင်းကိန်းသည် ဒုတိယအပိုင်းကိန်းထက် ငယ်နေသောကြောင့် နှုတ်၍ မရပါ။</div>`;
+      return;
+    }
+
+    const rawNum = (op === '+') ? (adjN1 + adjN2) : (adjN1 - adjN2);
+    if (rawNum === 0) {
+      panel.innerHTML = stepsHtml + `<div class="step-line"><strong>${toMyNum(stepNum)}။ နောက်ဆုံး အဖြေ:</strong> <strong style="color:#15803d; font-size:1.25rem;">၀ (သုည)</strong></div>`;
+      return;
+    }
+
+    const divisor = gcd(rawNum, commonDen);
+    const simpNum = rawNum / divisor;
+    const simpDen = commonDen / divisor;
+
+    let finalAnsText = `${toMyNum(simpNum)} / ${toMyNum(simpDen)}`;
+    if (simpDen === 1) {
+      finalAnsText = `${toMyNum(simpNum)} (ကိန်းပြည့်)`;
+    } else if (simpNum > simpDen) {
+      const whole = Math.floor(simpNum / simpDen);
+      const rem = simpNum % simpDen;
+      finalAnsText = `${toMyNum(simpNum)}/${toMyNum(simpDen)} (သို့) <strong>${toMyNum(whole)} ${toMyNum(rem)}/${toMyNum(simpDen)}</strong>`;
+    }
+
+    const simplifyNote = divisor > 1 ? `(မဟာဘုံဆခွဲကိန်း ${toMyNum(divisor)} ဖြင့် ချေထားသည်)` : `(အရှင်းဆုံးပုံစံ ဖြစ်ပါသည်)`;
+
+    stepsHtml += `<div class="step-line"><strong>${toMyNum(stepNum)}။ ပေါင်း/နှုတ် လဒ်နှင့် အရှင်းဆုံး အဖြေ:</strong> ${toMyNum(rawNum)}/${toMyNum(commonDen)} → <strong style="color:#15803d; font-size:1.25rem;">${finalAnsText}</strong> <span style="font-size:0.9rem; color:#475569;">${simplifyNote}</span></div>`;
+
+    panel.innerHTML = stepsHtml;
   }
 
   const problemsData = [
     {
-      title: "ပုစ္ဆာ (၁) - ပိုင်းခြေမတူ အပိုင်းကိန်း ပေါင်းခြင်း",
-      question: "မောင်မောင်သည် မနက်ပိုင်းတွင် စာအုပ်တစ်အုပ်၏ ၁/၃ ပုံကို ဖတ်ပြီး ညနေပိုင်းတွင် ၁/၆ ပုံကို ထပ်ဖတ်သည်။ မောင်မောင် ဖတ်ပြီးသော စာအုပ်အပိုင်း စုစုပေါင်း မည်မျှ ရှိသနည်း။",
-      steps: "စုစုပေါင်း = ၁/၃ + ၁/၆ ဖြစ်သည်။<br>ပိုင်းခြေ ၆ တူအောင် ညှိလျှင် ၁/၃ = ၂/၆ ဖြစ်သဖြင့် ၂/၆ + ၁/၆ = ၃/၆ = <strong>၁/၂ ပုံ</strong> ဖတ်ပြီး ဖြစ်ပါသည်။"
+      title: "ပုစ္ဆာ (၁) - ပိုင်းခြေမတူ ရေပမာဏ ပေါင်းခြင်း",
+      question: "ပုလင်းတစ်လုံးထဲတွင် နွားနို့ ၁/၂ လီတာ ရှိသည်။ နောက်ထပ် နွားနို့ ၁/၃ လီတာ ထပ်ထည့်လိုက်လျှင် ပုလင်းထဲတွင် နွားနို့ စုစုပေါင်း မည်မျှ ရှိသနည်း။",
+      steps: "ဘုံပိုင်းခြေ ၆ ညှိပါ: ၁/၂ = ၃/၆ ၊ ၁/၃ = ၂/၆<br>စုစုပေါင်း = ၃/၆ + ၂/၆ = <strong>၅/၆ လီတာ</strong> ရှိပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၂) - ကိန်းပြည့်မှ အပိုင်းကိန်း နှုတ်ခြင်း",
-      question: "ရေပုံးတစ်ပုံးထဲတွင် ရေအပြည့် (၁ ပုံး) ရှိရာမှ ရေ ၃/၈ ပုံကို သုံးလိုက်သည်။ ရေပုံးထဲတွင် ရေ မည်မျှ ကျန်သနည်း။",
-      steps: "ကျန်ရှိသောရေ = ၁ − ၃/၈ ဖြစ်သည်။<br>၁ = ၈/၈ ဖြစ်သောကြောင့် ၈/၈ − ၃/၈ = <strong>၅/၈ ပုံ</strong> ကျန်ပါသည်။"
+      title: "ပုစ္ဆာ (၂) - ကိတ်မုန့် ဝေမျှစားသုံးခြင်း (အနှုတ်)",
+      question: "မေမေဝယ်လာသော ကိတ်မုန့်၏ ၃/၄ ပုံကို မောင်မောင်နှင့် ညီမလေးတို့ စားလိုက်ကြသည်။ ကိတ်မုန့် မည်မျှ ကျန်သနည်း။",
+      steps: "ကိတ်မုန့် တစ်ခုလုံး = ၁ = ၄/၄<br>ကျန်ရှိသော ကိတ်မုန့် = ၄/၄ − ၃/၄ = <strong>၁/၄ ပုံ</strong> ကျန်ပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၃) - ကိန်းရော အလေးချိန် ပေါင်းခြင်း",
-      question: "မေမေသည် ဈေးမှ ကြက်သား ၁ ၁/၂ ပိဿာ နှင့် ငါး ၂ ၁/၄ ပိဿာ ဝယ်လာသည်။ စုစုပေါင်း အလေးချိန် မည်မျှ ရှိသနည်း။",
-      steps: "စုစုပေါင်း = ၁ ၁/၂ + ၂ ၁/၄<br>ကိန်းပြည့်ပေါင်းခြင်း: ၁ + ၂ = ၃<br>အပိုင်းကိန်းပေါင်းခြင်း: ၁/၂ + ၁/၄ = ၂/၄ + ၁/၄ = ၃/၄<br>စုစုပေါင်း = <strong>၃ ၃/၄ ပိဿာ</strong> ဖြစ်ပါသည်။"
+      title: "ပုစ္ဆာ (၃) - ကြိုးအရှည် နှစ်ချောင်း ဆက်ခြင်း (ကိန်းရော အပေါင်း)",
+      question: "ကြိုးအနီသည် ၂ ၁/၄ မီတာ ရှည်ပြီး ကြိုးအစိမ်းသည် ၁ ၁/၂ မီတာ ရှည်သည်။ ကြိုးနှစ်ချောင်းပေါင်း အရှည် မည်မျှ ရှိသနည်း။",
+      steps: "ကိန်းရောများကို အပိုင်းကိန်းမှား ပြောင်းပါ: ၂ ၁/၄ = ၉/၄ ၊ ၁ ၁/၂ = ၃/၂ = ၆/၄<br>စုစုပေါင်း အရှည် = ၉/၄ + ၆/၄ = ၁၅/၄ = <strong>၃ ၃/၄ မီတာ</strong> ရှိပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၄) - ကြိုးအရှည် ဖြတ်ယူခြင်း (ကိန်းရော အနှုတ်)",
-      question: "အရှည် ၄ ၃/၅ မီတာ ရှိသော ကြိုးတစ်ချောင်းမှ ၁ ၁/၅ မီတာကို ဖြတ်ယူလိုက်သည်။ ကျန်ရှိသော ကြိုးအရှည် မည်မျှနည်း။",
-      steps: "ကျန်ရှိသောကြိုး = ၄ ၃/၅ − ၁ ၁/၅<br>ကိန်းပြည့်နှုတ်ခြင်း: ၄ − ၁ = ၃ ၊ အပိုင်းကိန်းနှုတ်ခြင်း: ၃/၅ − ၁/၅ = ၂/၅<br>အဖြေ = <strong>၃ ၂/၅ မီတာ</strong> ကျန်ပါသည်။"
+      title: "ပုစ္ဆာ (၄) - လမ်းလျှောက်ခရီး ကွာခြားချက် ရှာခြင်း",
+      question: "သီဟသည် မနက်ပိုင်းတွင် ၇/၈ ကီလိုမီတာ လမ်းလျှောက်ပြီး ညနေပိုင်းတွင် ၃/၄ ကီလိုမီတာ လမ်းလျှောက်သည်။ မနက်ပိုင်းက မည်မျှ ပိုလျှောက်ခဲ့သနည်း။",
+      steps: "၃/၄ ကို ပိုင်းခြေ ၈ ညှိလျှင် ၆/၈ ဖြစ်သည်။<br>ပိုလျှောက်ခဲ့သော ခရီး = ၇/၈ − ၆/၈ = <strong>၁/၈ ကီလိုမီတာ</strong> ဖြစ်ပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၅) - မုန့်ဝေစု စုစုပေါင်း ရှာခြင်း",
-      question: "သီဟက ပီဇာမုန့်၏ ၂/၅ ပုံကို စားပြီး ညီမလေးက ၃/၁၀ ပုံကို စားသည်။ နှစ်ယောက်ပေါင်း စားလိုက်သော ပီဇာမုန့် ပမာဏကို အရှင်းဆုံးပုံစံဖြင့် ရှာပါ။",
-      steps: "၂/၅ + ၃/၁၀ = ၄/၁၀ + ၃/၁၀ = <strong>၇/၁၀ ပုံ</strong> ဖြစ်ပါသည်။ (၇ နှင့် ၁၀ ချေ၍ မရသဖြင့် ၇/၁၀ သည် အရှင်းဆုံးပုံစံ ဖြစ်သည်။)"
+      title: "ပုစ္ဆာ (၅) - ကိန်းရော အလေးချိန်မှ နှုတ်ယူခြင်း",
+      question: "ဆန်အိတ်ထဲတွင် ဆန် ၅ ၁/၃ ကီလိုဂရမ် ရှိရာမှ ၂ ၂/၃ ကီလိုဂရမ်ကို ချက်ပြုတ်လိုက်သည်။ ဆန် မည်မျှ ကျန်သနည်း။",
+      steps: "အပိုင်းကိန်းမှား ပြောင်းပါ: ၅ ၁/၃ = ၁၆/၃ ၊ ၂ ၂/၃ = ၈/၃<br>ကျန်ရှိသော ဆန် = ၁၆/၃ − ၈/၃ = ၈/၃ = <strong>၂ ၂/၃ ကီလိုဂရမ်</strong> ကျန်ပါသည်။"
     },
     {
-      title: "ပုစ္ဆာ (၆) - ခရီးအကွာအဝေး နှိုင်းယှဉ်ခြင်း",
-      question: "ကျောင်းသို့ သွားရာလမ်းသည် ၃/၄ ကီလိုမီတာ ရှိသည်။ အောင်အောင်သည် ၁/၂ ကီလိုမီတာ လျှောက်ပြီး ဖြစ်ပါက ကျောင်းသို့ ရောက်ရန် မည်မျှ ထပ်လျှောက်ရဦးမည်နည်း။",
-      steps: "ထပ်လျှောက်ရမည့်ခရီး = ၃/၄ − ၁/၂<br>၁/၂ = ၂/၄ ဖြစ်သဖြင့် ၃/၄ − ၂/၄ = <strong>၁/၄ ကီလိုမီတာ</strong> ထပ်လျှောက်ရပါမည်။"
+      title: "ပုစ္ဆာ (၆) - အပိုင်းကိန်း (၃) ခု ပေါင်းလဒ် ရှာခြင်း",
+      question: "၁/၂ + ၁/၄ + ၁/၈ ၏ ပေါင်းလဒ်ကို တွက်ချက်ပါ။",
+      steps: "အားလုံးကို ဘုံပိုင်းခြေ ၈ ညှိပါ: ၄/၈ + ၂/၈ + ၁/၈ = <strong>၇/၈</strong> ဖြစ်ပါသည်။"
     }
   ];
 
@@ -340,36 +396,36 @@
     {
       groupTitle: "၁။ မှားလျှင် (မှား)၊ မှန်လျှင် (မှန်) ရွေးချယ်ပါ။ (၃ ခု)",
       questions: [
-        { q: "(က) ပိုင်းခြေတူ အပိုင်းကိန်းများကို ပေါင်းသည့်အခါ ပိုင်းခြေအချင်းချင်းကိုပါ ပေါင်းရမည်။", options: ["မှန်", "မှား"], answer: 1, explain: "ပိုင်းခြေကို မပေါင်းရပါ။ ပိုင်းဝေအချင်းချင်းကိုသာ ပေါင်းရပါသည်။" },
-        { q: "(ခ) ၁ − ၃/၇ ၏ အဖြေသည် ၄/၇ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၁ = ၇/၇ ဖြစ်သဖြင့် ၇/၇ − ၃/၇ = ၄/၇ ရသောကြောင့် မှန်ပါသည်။" },
-        { q: "(ဂ) ၁/၂ + ၁/၃ ၏ အဖြေသည် ၂/၅ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 1, explain: "ဘုံပိုင်းခြေ ၆ ညှိ၍ တွက်ရမည် ဖြစ်ရာ ၃/၆ + ၂/၆ = ၅/၆ သာ ဖြစ်ပါသည်။" }
+        { q: "(က) ပိုင်းခြေတူ အပိုင်းကိန်းများ ပေါင်းသည့်အခါ ပိုင်းဝေရော ပိုင်းခြေပါ ပေါင်းရမည်။", options: ["မှန်", "မှား"], answer: 1, explain: "ပိုင်းခြေကို မပေါင်းရပါ။ ပိုင်းဝေအချင်းချင်းသာ ပေါင်းရပါမည်။" },
+        { q: "(ခ) ၁ − ၂/၇ ၏ အဖြေသည် ၅/၇ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၇/၇ − ၂/၇ = ၅/၇ ဖြစ်သောကြောင့် မှန်ပါသည်။" },
+        { q: "(ဂ) ၁/၄ + ၁/၄ ၏ အရှင်းဆုံးပုံစံ အဖြေသည် ၁/၂ ဖြစ်သည်။", options: ["မှန်", "မှား"], answer: 0, explain: "၁/၄ + ၁/၄ = ၂/၄ ဖြစ်ပြီး ၂ ဖြင့် ချေလိုက်လျှင် ၁/၂ ရပါသည်။" }
       ]
     },
     {
       groupTitle: "၂။ ကွက်လပ်ဖြည့်ရန် အဖြေမှန်ကို ရွေးချယ်ပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၃/၈ + ၂/၈ = [ _____ ]", options: ["၅/၁၆", "၅/၈", "၁/၈", "၆/၈"], answer: 1, explain: "(၃ + ၂) / ၈ = ၅/၈ ဖြစ်ပါသည်။" },
-        { q: "(ခ) ၇/၉ − ၄/၉ = [ _____ ] (အရှင်းဆုံးပုံစံ)", options: ["၃/၉", "၁/၃", "၃/၁၈", "၁၁/၉"], answer: 1, explain: "၇/၉ − ၄/၉ = ၃/၉ ဖြစ်ပြီး ၃ ဖြင့် ချေလိုက်လျှင် ၁/၃ ရပါသည်။" },
-        { q: "(ဂ) ၁/၄ + [ _____ ] = ၁", options: ["၁/၄", "၂/၄", "၃/၄", "၄/၄"], answer: 2, explain: "၁/၄ + ၃/၄ = ၄/၄ = ၁ ဖြစ်ပါသည်။" },
-        { q: "(ဃ) ၂ ၁/၅ + ၁ ၂/၅ = [ _____ ]", options: ["၃ ၃/၁၀", "၃ ၃/၅", "၂ ၃/၅", "၃ ၂/၅"], answer: 1, explain: "(၂+၁) + (၁/၅ + ၂/၅) = ၃ ၃/၅ ဖြစ်ပါသည်။" }
+        { q: "(က) ၃/၈ + ၄/၈ = [ _____ ]", options: ["၇/၁၆", "၇/၈", "၁/၈", "၁၂/၈"], answer: 1, explain: "ပိုင်းခြေ ၈ တူညီသဖြင့် ၃ + ၄ = ၇ ဖြစ်ရာ ၇/၈ ရပါသည်။" },
+        { q: "(ခ) ၉/၁၀ − ၃/၁၀ = [ _____ ] (အရှင်းဆုံးပုံစံ)", options: ["၆/၁၀", "၃/၅", "၆/၀", "၁၂/၁၀"], answer: 1, explain: "၉/၁၀ − ၃/၁၀ = ၆/၁၀ ဖြစ်ပြီး ၂ ဖြင့် ချေလျှင် ၃/၅ ရပါသည်။" },
+        { q: "(ဂ) ၃/၅ + [ _____ ] = ၁", options: ["၁/၅", "၂/၅", "၃/၅", "၄/၅"], answer: 1, explain: "၅/၅ − ၃/၅ = ၂/၅ ဖြစ်ပါသည်။" },
+        { q: "(ဃ) ၁/၂ + ၁/၄ = [ _____ ]", options: ["၂/၆", "၃/၄", "၂/၄", "၁/၆"], answer: 1, explain: "၁/၂ = ၂/၄ ဖြစ်သောကြောင့် ၂/၄ + ၁/၄ = ၃/၄ ရပါသည်။" }
       ]
     },
     {
       groupTitle: "၃။ အကြီး၊ အငယ် နှိုင်းယှဉ်၍ သင်္ကေတ (< , > , =) အမှန်ကို ရွေးပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၁/၄ + ၁/၄ [ _____ ] ၁/၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁/၄ + ၁/၄ = ၂/၄ = ၁/၂ ဖြစ်သောကြောင့် တူညီပါသည်။" },
-        { q: "(ခ) ၁ − ၁/၃ [ _____ ] ၁ − ၁/၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 0, explain: "၁ − ၁/၃ = ၂/၃ ဖြစ်ပြီး ၁ − ၁/၂ = ၁/၂ ဖြစ်သဖြင့် ၂/၃ က ပိုကြီးပါသည်။" },
+        { q: "(က) ၁/၃ + ၁/၃ [ _____ ] ၂/၃", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁/၃ + ၁/၃ = ၂/၃ ဖြစ်သောကြောင့် တူညီပါသည်။" },
+        { q: "(ခ) ၁ − ၁/၄ [ _____ ] ၁/၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 0, explain: "၁ − ၁/၄ = ၃/၄ ဖြစ်ပြီး ၁/၂ = ၂/၄ ဖြစ်သဖြင့် ၃/၄ က ပိုကြီးပါသည်။" },
         { q: "(ဂ) ၂/၅ + ၁/၅ [ _____ ] ၄/၅", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 1, explain: "၂/၅ + ၁/၅ = ၃/၅ ဖြစ်သောကြောင့် ၄/၅ ထက် ငယ်ပါသည်။" },
-        { q: "(ဃ) ၁ ၁/၂ + ၁/၂ [ _____ ] ၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁ + (၁/၂ + ၁/၂) = ၁ + ၁ = ၂ ဖြစ်သဖြင့် တူညီပါသည်။" }
+        { q: "(ဃ) ၁ ၁/၂ + ၁/၂ [ _____ ] ၂", options: ["> (ပိုကြီးသည်)", "< (ပိုငယ်သည်)", "= (တူညီသည်)"], answer: 2, explain: "၁ ၁/၂ + ၁/၂ = ၂ ဖြစ်သောကြောင့် တူညီပါသည်။" }
       ]
     },
     {
       groupTitle: "၄။ တွက်ချက်၍ မှန်ကန်သော အဖြေကို ရွေးချယ်ပါ။ (၄ ခု)",
       questions: [
-        { q: "(က) ၁/၃ + ၁/၆ ၏ အရှင်းဆုံးပုံစံ အဖြေမှာ မည်သည်နည်း။", options: ["၂/၉", "၃/၆", "၁/၂", "၂/၃"], answer: 2, explain: "၂/၆ + ၁/၆ = ၃/၆ = ၁/၂ ဖြစ်ပါသည်။" },
-        { q: "(ခ) ၃/၄ − ၁/၂ ကို တွက်ချက်ပါ။", options: ["၂/၂", "၁/၄", "၂/၄", "၁/၂"], answer: 1, explain: "၃/၄ − ၂/၄ = ၁/၄ ဖြစ်ပါသည်။" },
-        { q: "(ဂ) ၂ − ၃/၅ ၏ အဖြေမှာ မည်သည်နည်း။", options: ["၁ ၂/၅", "၂ ၂/၅", "၁ ၃/၅", "၂/၅"], answer: 0, explain: "၂ = ၁ + ၅/၅ ဖြစ်သဖြင့် ၁ + (၅/၅ − ၃/၅) = ၁ ၂/၅ ဖြစ်ပါသည်။" },
-        { q: "(ဃ) ၃ ၃/၄ − ၁ ၁/၂ ကို တွက်ချက်ပါ။", options: ["၂ ၂/၂", "၂ ၁/၄", "၂ ၁/၂", "၁ ၁/၄"], answer: 1, explain: "(၃−၁) + (၃/၄ − ၂/၄) = ၂ ၁/၄ ဖြစ်ပါသည်။" }
+        { q: "(က) ၂/၃ + ၁/၆ ကို တွက်ချက်ပါ။", options: ["၃/၉", "၅/၆", "၃/၆", "၁/၂"], answer: 1, explain: "၂/၃ = ၄/၆ ဖြစ်သဖြင့် ၄/၆ + ၁/၆ = ၅/၆ ရပါသည်။" },
+        { q: "(ခ) ၅/၆ − ၁/၂ ၏ အရှင်းဆုံးပုံစံ အဖြေမှာ မည်သည်နည်း။", options: ["၄/၄", "၂/၆", "၁/၃", "၁/၆"], answer: 2, explain: "၅/၆ − ၃/၆ = ၂/၆ ဖြစ်ပြီး ၂ ဖြင့် ချေလိုက်လျှင် ၁/၃ ရပါသည်။" },
+        { q: "(ဂ) ၂ ၁/၃ + ၁ ၁/၃ ကို တွက်ချက်ပါ။", options: ["၃ ၂/၆", "၃ ၂/၃", "၃ ၁/၃", "၄ ၂/၃"], answer: 1, explain: "ကိန်းပြည့် ၂+၁=၃ နှင့် အပိုင်းကိန်း ၁/၃ + ၁/၃ = ၂/၃ ပေါင်းလျှင် ၃ ၂/၃ ရပါသည်။" },
+        { q: "(ဃ) ၃ − ၂/၅ ၏ အဖြေမှာ မည်သည်နည်း။", options: ["၃ ၂/၅", "၂ ၃/၅", "၁ ၃/၅", "၂ ၂/၅"], answer: 1, explain: "၃ = ၂ ၅/၅ ဖြစ်သဖြင့် ၂ ၅/၅ − ၂/၅ = ၂ ၃/၅ ရပါသည်။" }
       ]
     }
   ];
@@ -449,7 +505,7 @@
     }
 
     sendBtn.disabled = true;
-    statusEl.style.color = "#0f766e";
+    statusEl.style.color = "#0284c7";
     statusEl.innerText = "⏳ ဆရာ/ဆရာမ၏ Google Sheet ထဲသို့ ပေးပို့နေပါသည်...";
 
     const formData = new FormData();
@@ -473,7 +529,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    updateAddSub();
+    calcAddSub();
     renderProblems();
     initQuiz();
   });
